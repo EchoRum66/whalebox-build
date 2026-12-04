@@ -156,19 +156,21 @@ jobs:
             echo "signed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          mkdir -p android/app
-          printf '%s' "$KEYSTORE_BASE64" | base64 -d > android/app/whalebox.keystore
-          if [ ! -s android/app/whalebox.keystore ]; then
+          # storeFile 是相对 android/ 的路径（app/build.gradle.kts 用 rootProject.file 解析），
+          # 所以 keystore 就放 android/ 下，与本地 key.properties 的写法保持一致。
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > android/whalebox.jks
+          if [ ! -s android/whalebox.jks ]; then
             echo "::error::keystore 解码为空，检查 KEYSTORE_BASE64 是否为单行 base64（base64 -w0）"
             exit 1
           fi
           {
-            echo "storeFile=../app/whalebox.keystore"
+            echo "storeFile=whalebox.jks"
             echo "storePassword=${KEYSTORE_PASSWORD}"
             echo "keyAlias=${KEY_ALIAS:-whalebox}"
             echo "keyPassword=${KEY_PASSWORD:-$KEYSTORE_PASSWORD}"
           } > android/key.properties
-          chmod 600 android/key.properties android/app/whalebox.keystore
+          chmod 600 android/key.properties android/whalebox.jks
+          echo "keystore 就位：android/whalebox.jks（$(wc -c < android/whalebox.jks) 字节）"
           echo "signed=true" >> "$GITHUB_OUTPUT"
           echo "签名配置已写入 android/key.properties"
 
@@ -300,6 +302,7 @@ jobs:
           # 同名 tag 已存在时 action 会原地更新那条 Release。
           name: WhaleBox ci-latest（build ${{ github.run_number }}）
           tag_name: ci-latest
+          target_commitish: ${{ github.sha }}
           draft: false
           prerelease: false
           generate_release_notes: false
