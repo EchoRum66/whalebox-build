@@ -11,6 +11,9 @@ on:
       - 'docs/**'
       - 'runtime/README.md'
       - '**.md'
+  push:
+    tags:
+      - 'v*'
   workflow_dispatch:
     inputs:
       release:
@@ -200,7 +203,10 @@ jobs:
         run: |
           set -euo pipefail
           chmod +x tooling/*.sh
-          CODE="$(tooling/version-code.sh)"
+          # versionCode 取 pubspec 的 +N（0.1.12 = 2120），与用户本地装的那条序列一致；
+          # pubspec 没写 +N 时退回 UTC 分钟数。
+          CODE="$(sed -n 's/^version:[[:space:]]*[^+]*+\([0-9][0-9]*\).*/\1/p' pubspec.yaml | head -n 1)"
+          if [ -z "$CODE" ]; then CODE="$(tooling/version-code.sh)"; fi
           NAME="$(sed -n 's/^version:[[:space:]]*\([^+ ]*\).*/\1/p' pubspec.yaml | head -n 1)"
           [ -n "$NAME" ] || NAME="0.1.0"
           echo "code=$CODE" >> "$GITHUB_OUTPUT"
@@ -215,6 +221,7 @@ jobs:
         run: |
           set -euo pipefail
           chmod +x tooling/*.sh
+          WHALEBOX_VERSION_CODE="${{ steps.version.outputs.code }}" \
           tooling/build-apk.sh \
             --build-name "${{ steps.version.outputs.name }}" \
             --release \
@@ -248,7 +255,10 @@ jobs:
     name: Publish Release
     needs: build
     # 只有手动 dispatch 且勾了 release=true 才写 Release；push 到 main 永不进入本 job
-    if: github.event_name == 'workflow_dispatch' && github.event.inputs.release == 'true'
+    # 手动 dispatch 勾了 release，或推了 v* tag：两种都发 Release。
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.event.inputs.release == 'true') ||
+      startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-24.04
     permissions:
       contents: write

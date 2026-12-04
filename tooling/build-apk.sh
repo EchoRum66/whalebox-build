@@ -104,7 +104,11 @@ if [ -z "$BUILD_NAME" ]; then
 fi
 
 # 优先 bash；MinGit 等只有 sh(->bash) 的环境退回 sh
-if command -v bash >/dev/null 2>&1; then
+# CI 里 versionCode 取 pubspec 的 +N（与用户本地安装的包同一条单调序列）；
+# 没有显式给的时候仍按 UTC 分钟数生成（本机日常出包）。
+if [ -n "${WHALEBOX_VERSION_CODE:-}" ]; then
+  VERSION_CODE="$WHALEBOX_VERSION_CODE"
+elif command -v bash >/dev/null 2>&1; then
   VERSION_CODE="$(bash "$SCRIPT_DIR/version-code.sh")"
 else
   VERSION_CODE="$(sh "$SCRIPT_DIR/version-code.sh")"
