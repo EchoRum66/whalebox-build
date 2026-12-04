@@ -1,4 +1,4 @@
-name: Android APK
+﻿name: Android APK
 
 # 触发策略:
 #   - push 到 main: 只构建 arm64 APK 并上传 artifact，不写 Release
@@ -23,7 +23,9 @@ on:
         type: boolean
 
 concurrency:
-  group: android-${{ github.ref }}
+  # 按 commit 分组：同一个 sha 被 main 与 tag 同时触发时只留一条，
+  # 否则两套构建并行抢 Gradle/磁盘，其中一条会莫名其妙失败。
+  group: android-${{ github.sha }}
   cancel-in-progress: true
 
 # 默认最小权限；只有 release job 显式提升为 contents: write
