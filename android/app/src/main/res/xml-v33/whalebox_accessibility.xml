@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  API 33+ 版本：只多一个 flagInputMethodEditor。
+
+  它让服务能拿到 InputMethod 回调（onStartInput / onUpdateSelection），
+  鲸盒用它在 API 33+ 上做「聚焦输入框」的文本捕获；低版本没有这个能力，
+  所以必须分成 res/xml 与 res/xml-v33 两份，而不是在一份里写死。
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged|typeWindowsChanged|typeViewTextChanged|typeViewTextSelectionChanged|typeViewScrolled"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagReportViewIds|flagRetrieveInteractiveWindows|flagIncludeNotImportantViews|flagInputMethodEditor"
+    android:canRetrieveWindowContent="true"
+    android:canPerformGestures="true"
+    android:canTakeScreenshot="true"
+    android:notificationTimeout="0"
+    android:description="@string/whalebox_accessibility_description"
+    android:isAccessibilityTool="false" />

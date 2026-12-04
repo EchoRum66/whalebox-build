@@ -1,0 +1,82 @@
+name: whalebox
+description: "WhaleBox — dsh web in a native shell: Flutter skeleton, WebView surface, native bridge."
+publish_to: 'none'
+version: 0.1.12+2120
+
+environment:
+  # dsh_client / dsh_remote 要求 ^3.11.0；relay 源码用了 3.12 的私有命名参数。
+  sdk: ^3.12.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # State
+  flutter_riverpod: ^3.0.0
+
+  # Web surface
+  webview_flutter: ^4.14.1
+  webview_flutter_android: ^4.14.1
+
+  # Storage
+  shared_preferences: ^2.5.6
+  path_provider: ^2.1.6
+
+  # Native capability
+  image_picker: ^1.2.4
+  mobile_scanner: ^7.0.0
+  flutter_local_notifications: ^19.0.0
+  file_picker: ^10.0.0
+  share_plus: ^12.0.0
+  url_launcher: ^6.3.3
+  permission_handler: ^12.0.0
+
+  # Tavern card codec
+  crypto: ^3.0.7
+  clock: ^1.1.1
+  archive: ^4.0.0
+
+  # 主机隧道（SSH 本地端口转发）。0.1.8 起用 dsh-go 的 dartssh2 fork（post-auth 压缩）。
+  dartssh2:
+    path: packages/dartssh2
+  # 凭据（SSH 密码/私钥、DeepSeek API key）
+  flutter_secure_storage: ^9.2.4
+
+  # ── 照搬 dsh-go 的远程链路 ──────────────────────────────────
+  dsh_client:
+    path: packages/dsh_client
+  dsh_remote:
+    path: packages/dsh_remote
+  cryptography: ^2.9.0
+  # 锁 7.3.1：7.3.2 起要求 dbus ^0.8，与 flutter_local_notifications 19 冲突。
+  connectivity_plus: 7.3.1
+  flutter_webrtc: ^1.6.3
+  http: ^1.6.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/css/
+    - assets/js/
+    - assets/web/
+
+  fonts:
+    - family: WhaleBoxSC
+      fonts:
+        - asset: assets/fonts/WhaleBoxSC.ttf
+    # 酒馆视觉件（lib/tavern_ui）用 dsh-go 的图标子集字体，字形表在
+    # lib/tavern_ui/theme/dsh_glyphs.dart 里（0xe0xx 码位），缺这个字体图标会是空框。
+    - family: DshIcons
+      fonts:
+        - asset: assets/fonts/DshIcons.ttf
+    # 掷骰结果、命中数字等用等宽对齐（AppType.tabular）。
+    - family: JetBrainsMono
+      fonts:
+        - asset: assets/fonts/JetBrainsMono-Regular.ttf

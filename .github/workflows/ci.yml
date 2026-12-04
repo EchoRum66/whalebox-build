@@ -1,0 +1,44 @@
+name: CI
+
+# 轻量校验通道：PR 与 push 都只做静态分析与单测。
+# 明确不做：真机/模拟器运行、APK 构建、artifact 上传、Release 写入。
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # 与 android.yml 保持同一 Flutter 版本；若 tag 不存在则只保留 channel: stable
+  FLUTTER_VERSION: '3.50.1'
+
+jobs:
+  analyze-and-test:
+    name: Analyze & Test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Flutter（stable + pin）
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: 依赖安装
+        run: flutter pub get
+
+      - name: 静态分析
+        run: flutter analyze
+
+      - name: 单元测试
+        run: flutter test --reporter expanded

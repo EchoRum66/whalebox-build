@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">鲸盒</string>
+    <string name="whalebox_accessibility_label">鲸盒手机操控</string>
+    <string name="whalebox_accessibility_description">让鲸盒在网页里代你点击界面。默认关闭，只有你在这里勾选后才生效；鲸盒不会在后台读取屏幕内容。</string>
+</resources>

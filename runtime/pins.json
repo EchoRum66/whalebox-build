@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "updated": "2026-12-03",
+  "comment": "所有 url / sha256 均为占位值（example.invalid）。必须替换为真实可下载地址与真实 sha256 后 build-runtime.sh 才会真正工作；未替换时脚本会打印 [skip] 并以 0 退出。",
+  "proot": {
+    "version": "5.1.107",
+    "url": "https://example.invalid/whalebox/proot-5.1.107-aarch64.tar.gz",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "note": "termux/termux-packages 的 proot 静态构建；termux 删除旧版本时改这里"
+  },
+  "rootfs": {
+    "distro": "ubuntu-24.04",
+    "version": "24.04.1",
+    "arch": "aarch64",
+    "url": "https://example.invalid/whalebox/ubuntu-24.04.1-minimal-aarch64.tar.gz",
+    "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+  },
+  "alpine": {
+    "version": "3.20.3",
+    "arch": "aarch64",
+    "url": "https://example.invalid/whalebox/alpine-minirootfs-3.20.3-aarch64.tar.gz",
+    "sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+  },
+  "deps": [
+    {
+      "name": "proot",
+      "version": "5.1.107",
+      "why": "rootfs 用户态 chroot/挂载，Android 无 CAP_SYS_CHROOT"
+    },
+    {
+      "name": "talloc",
+      "version": "2.4.2",
+      "why": "proot 运行时依赖（静态链路时可不装）"
+    },
+    {
+      "name": "libandroid-shmem",
+      "version": "0.7",
+      "why": "Android 上 shm 兼容层，proot 链接期依赖"
+    },
+    {
+      "name": "libiconv",
+      "version": "1.17",
+      "why": "rootfs 内中文路径/文件名转码"
+    },
+    {
+      "name": "cmake",
+      "version": "3.22.1",
+      "why": "与 CI 中 android sdk cmake 版本保持一致"
+    },
+    {
+      "name": "ndk",
+      "version": "28.2.13676358",
+      "why": "原生桥接与 proot 辅助库编译工具链"
+    }
+  ]
+}

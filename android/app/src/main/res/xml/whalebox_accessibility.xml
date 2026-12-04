@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  鲸盒手机操控（WhaleAccessibilityService）。
+
+  这几条是从 dsh-go 的 phone_accessibility_service.xml 原样对齐的，改动前先看理由：
+
+  · isAccessibilityTool=false
+      Play / Play Protect 对「无障碍工具」的审查更严；代价是系统会把
+      accessibilityDataSensitive 视图对我们隐藏——这正是安全的那一侧。
+  · notificationTimeout="0"（不是 100，也不是删掉）
+      设了超时，系统对同一类事件只投递最后一个。有些 App 只在事件里带文本
+      （vivo 计算器把算式放在 selection-changed 事件里，节点读出来是空串），
+      一丢就永远读不到。0 = 不合并。
+  · 事件类型照抄全：viewTextSelectionChanged / viewScrolled 一个都不能少，
+    少了它们上面那类 App 的文本同样拿不到。
+  · flagIncludeNotImportantViews：很多业务控件的 importantForAccessibility=no。
+  · canTakeScreenshot：截图要单独申请，不开就拿不到画面。
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged|typeWindowsChanged|typeViewTextChanged|typeViewTextSelectionChanged|typeViewScrolled"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagReportViewIds|flagRetrieveInteractiveWindows|flagIncludeNotImportantViews"
+    android:canRetrieveWindowContent="true"
+    android:canPerformGestures="true"
+    android:canTakeScreenshot="true"
+    android:notificationTimeout="0"
+    android:description="@string/whalebox_accessibility_description"
+    android:isAccessibilityTool="false" />

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  鲸盒的 adaptive icon。
+
+  前景就是素材里的鲸鱼娘，铺满 108dp 全幅：原图四角本来就是深蓝底，被系统
+  裁成圆形/圆角之后仍然是同一片深蓝，视觉上是连续的。background 用同一档
+  深蓝（#0B1B29），保证任何裁切形状下边缘都不露白。
+
+  刻意不写 <monochrome>：这套图没有单色版本，硬塞一个会被系统拿去当纯色
+  遮罩，在 Android 13+ 的「主题图标」里变成一团色块。
+-->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/whale_icon_bg" />
+    <foreground android:drawable="@drawable/whale_icon_fg" />
+</adaptive-icon>

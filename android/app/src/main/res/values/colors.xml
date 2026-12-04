@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- adaptive icon 的背景底色：与素材图四角的深蓝一致，裁切后不露白。 -->
+    <color name="whale_icon_bg">#0B1B29</color>
+</resources>

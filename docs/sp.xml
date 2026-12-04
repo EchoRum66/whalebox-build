@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="flutter.wbx.startupTarget">work</string>
+    <boolean name="flutter.wbx.onboarded" value="true" />
+    <long name="flutter.wbx.webCrashCount" value="0" />
+    <boolean name="flutter.wbx.skeletonSeen" value="true" />
+    <boolean name="flutter.wbx.webSessionAlive" value="false" />
+    <string name="flutter.wbx.setupMode">local</string>
+    <string name="flutter.wbx.bootUrl">http://127.0.0.1:3080/?token=nkIYZNjgHcPCm6Kg04ZXW_xHFTKzPad9l5DKhKZJJZ4</string>
+    <string name="flutter.wbx.lastUrl">http://127.0.0.1:3080/?token=nkIYZNjgHcPCm6Kg04ZXW_xHFTKzPad9l5DKhKZJJZ4</string>
+</map>

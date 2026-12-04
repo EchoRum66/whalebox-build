@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 圆形启动器（部分 ROM 会用它）与 ic_launcher.xml 同源，只是形状由系统决定。 -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/whale_icon_bg" />
+    <foreground android:drawable="@drawable/whale_icon_fg" />
+</adaptive-icon>

@@ -1,0 +1,443 @@
+/*
+ * WhaleBox 手机适配层。
+ *
+ * 作用域：所有规则都挂在 `html.wbx-mobile` 上，桌面宽度下不会命中。
+ *
+ * 三条设计约束（改动前先读）：
+ *  1. 不重写 DSH 的列求解。dsh web 自己在 768px 以下把侧栏变成抽屉
+ *     （AppFrame 的 data-sidebar-drawer + transform），在 1024px 以下自动
+ *     折叠成 56px 轨。我们要做的是「加固 + 补齐手机才有的东西」，不是
+ *     另起一套布局。另起一套就会和它的 ResizeObserver 打架，出现抖动。
+ *  2. 锚点优先用 data-* 语义属性，其次用 class 子串。CSS Modules 构建后是
+ *     `_centerCol_1a2b_12` 这种形态（原名保留），所以 `[class*="centerCol"]`
+ *     在版本升级后仍然有效；data 属性则完全不参与哈希。
+ *  3. 安全区不在这里补。WebView 由 Flutter 的 SafeArea 包住，顶/底已经
+ *     让出状态栏与手势条；这里若再用 env(safe-area-inset-*) 会重复留白。
+ */
+
+/* ─────────────────────────── 视口 / 滚动 / 手势 ─────────────────────────── */
+
+html.wbx-mobile {
+  /* 禁掉安卓的文本自动放大（竖屏/横屏切换时字号会跳） */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* 只留平移，禁双指缩放（原生侧同时关了 WebSettings 的 supportZoom） */
+  touch-action: pan-x pan-y;
+  /* iOS/安卓下拉时不要把整个 WebView 拖成橡皮筋 */
+  overscroll-behavior-y: contain;
+  /* 长按不弹系统菜单（图片另存/打开链接）。文本选择仍然保留，用户要复制 */
+  -webkit-touch-callout: none;
+  /* 顶栏预留：DSH 用 --dsh-frame-chrome-top 表示窗口 chrome 占位，
+     手机没有窗口 chrome，但内容需要和 Flutter 的 AppBar 视觉对齐，
+     这里给 4px 呼吸位，真正的状态栏由 SafeArea 让出 */
+  --dsh-frame-chrome-top: 0px;
+  --dsh-frame-top-clearance: 0px;
+}
+
+html.wbx-mobile body {
+  /* 正文下限 15px（更小的字在 6.1 寸屏上读起来费劲）。
+     用 !important 是为了压过 ThemePresenter 写在 body inline style 上的
+     --dsh-content-font-size；用户在网页里调过更大字号时，脚本会追加
+     wbx-font-user 类来撤销这条（见 mobile_boot.js 的 syncFontFloor）。 */
+  font-size: 15px;
+  /* 横向不越界：任何一列意外撑宽都退回自身滚动，而不是整页横滚 */
+  overflow-x: hidden;
+}
+
+html.wbx-mobile.wbx-font-user body {
+  font-size: inherit;
+}
+
+/* 任何宽度下都不允许出现横向整页滚动条 */
+html.wbx-mobile,
+html.wbx-mobile body,
+html.wbx-mobile #root {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* ─────────────────────────── 单列 / 拆三栏 ─────────────────────────── */
+
+/* DSH 的 centerCol 声明了 CENTER_MIN=400 的保护宽度供桌面三栏求解。
+   手机上这个下限会把列撑出视口，必须归零。 */
+html.wbx-mobile [class*='centerCol'] {
+  min-width: 0 !important;
+  width: 100%;
+}
+
+html.wbx-mobile [class*='frame'] {
+  max-width: 100vw;
+}
+
+/* 右侧面板（文件/终端/子代理）在手机上不占轨道，直接覆盖主列。
+   DSH 在窄帧下本就把 rightbar 轨道算成 0，这里只是把悬浮面板铺满，
+   避免它按 45% 的桌面比例缩在右边一条。 */
+html.wbx-mobile [class*='rightbarCol'] {
+  position: static;
+}
+
+html.wbx-mobile [class*='rightbarCol'] > * {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  max-width: 100vw !important;
+  z-index: 60;
+}
+
+/* ─────────────────────────── 侧栏抽屉 ─────────────────────────── */
+
+/* 抽屉已经是 transform 位移（AppFrame.module.css 的
+   `.frame[data-sidebar-drawer] .sidebarCol`），这里只补两件事：
+   1) 提升为合成层，避免每帧重排；
+   2) 抽屉展开时限宽，避免在平板上吃掉整个屏幕。 */
+html.wbx-mobile [data-sidebar-drawer] [class*='sidebarCol'] {
+  will-change: transform;
+  max-width: 84vw;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
+}
+
+/* 抽屉遮罩铺满，含顶部到状态栏（Flutter 已让出，这里从 0 起） */
+html.wbx-mobile [data-sidebar-mask] {
+  backdrop-filter: blur(2px);
+}
+
+/* 汉堡按钮（抽屉态下由 shell.leading 座位渲染）可点区域补到 44px */
+html.wbx-mobile [data-shell-leading] button,
+html.wbx-mobile [data-shell-leading] [role='button'] {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* ─────────────────────────── 输入区：吸底 + 安全区 ─────────────────────────── */
+
+/* [data-shell-bottom] 是 AppFrame 的 bottomRow，composer 就挂在里面。
+   DSH 用 grid 的第二行 auto，本来就在底部；手机上加 sticky 是为了
+   在 iOS 那种「键盘把视口顶上去、页面还能再滚一点」的场景里不脱底。 */
+html.wbx-mobile [data-shell-bottom] {
+  position: sticky;
+  bottom: 0;
+  z-index: 30;
+  padding-bottom: max(4px, env(safe-area-inset-bottom, 0px));
+  background: var(--dsw-alias-bg-base, transparent);
+}
+
+/* 输入框本体：16px 起步防止安卓在 <16px 时自动放大页面 */
+html.wbx-mobile [data-shell-bottom] textarea,
+html.wbx-mobile [data-shell-bottom] input[type='text'],
+html.wbx-mobile [data-shell-bottom] [contenteditable='true'] {
+  font-size: max(15px, 1em);
+  line-height: 1.5;
+  max-height: 38vh;
+}
+
+/* 输入区里的一排小图标按钮给足触控面积（视觉尺寸不变，靠 padding 撑） */
+html.wbx-mobile [data-shell-bottom] button {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 6px;
+}
+
+/* ─────────────────────────── 触控尺寸 ─────────────────────────── */
+
+/* 需求：button / input / select 最小 44×44。紧凑控件（消息工具栏、
+   下拉菜单项、标签）豁免，否则聊天区会被撑得面目全非。 */
+html.wbx-mobile button,
+html.wbx-mobile select,
+html.wbx-mobile input[type='text'],
+html.wbx-mobile input[type='search'],
+html.wbx-mobile input[type='button'],
+html.wbx-mobile input[type='submit'],
+html.wbx-mobile [role='button'] {
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+/* 豁免：紧凑列表、消息操作条、标签、复选框、开关 */
+html.wbx-mobile [class*='compact'] button,
+html.wbx-mobile [class*='compactList'] button,
+html.wbx-mobile [class*='denseList'] button,
+html.wbx-mobile [class*='actions'] button,
+html.wbx-mobile [class*='badges'] button,
+html.wbx-mobile [class*='chip'] button,
+html.wbx-mobile [class*='tab'] button,
+html.wbx-mobile button[class*='action'],
+html.wbx-mobile button[class*='icon'] {
+  min-height: 32px;
+  min-width: 32px;
+}
+
+/* 复选框/开关不要被 44px 拉变形 */
+html.wbx-mobile input[type='checkbox'],
+html.wbx-mobile input[type='radio'],
+html.wbx-mobile [role='switch'] {
+  min-height: 0;
+  min-width: 0;
+}
+
+/* ─────────────────────────── 内容排版 ─────────────────────────── */
+
+/* 代码块：横向滚动，绝不折行（折行后行号与缩进全乱） */
+html.wbx-mobile pre {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+
+html.wbx-mobile pre code {
+  white-space: pre;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+/* 行内代码允许断行，否则长标识符会把整段撑宽 */
+html.wbx-mobile :not(pre) > code {
+  word-break: break-word;
+}
+
+/* 表格：整表横向滚动，单元格不挤压 */
+html.wbx-mobile table {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+html.wbx-mobile [class*='tableScroll'] {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 长链接/长路径不断行会撑破气泡 */
+html.wbx-mobile a,
+html.wbx-mobile [class*='markdown'] a {
+  word-break: break-word;
+}
+
+/* 图片不超宽 */
+html.wbx-mobile img,
+html.wbx-mobile video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* 顶栏：状态栏高度由 Flutter 的 SafeArea 让出，这里不再叠 env()，
+   只给标题行一点下压，避免和 AppBar 底边贴死。 */
+html.wbx-mobile [class*='topStrip'] {
+  padding-top: 2px;
+}
+
+/* ─────────────────────────── 视觉：跟随原生主题 ─────────────────────────── */
+
+/* 让 UA 原生控件（滚动条、下拉、日期选择器）跟随配色。
+   DSH 的 ThemePresenter 会在 html 上写 color-scheme，这里只兜底。 */
+html.wbx-mobile {
+  color-scheme: light dark;
+}
+
+/* 遮罩与对话框在手机上留出边距，别贴着屏幕边 */
+html.wbx-mobile [class*='dialog'],
+html.wbx-mobile [class*='sheet'] {
+  max-width: calc(100vw - 24px);
+  max-height: 86vh;
+}
+
+/* ─────────────────────────── 输出区高度 ─────────────────────────── */
+
+/* 手机横屏时高度很紧：终端/日志面板给个上限，保证 composer 可见 */
+html.wbx-mobile [class*='terminal'],
+html.wbx-mobile [class*='terminalPanel'] {
+  max-height: 52vh;
+}
+
+/* ─────────────────────────── 附件按钮行 ─────────────────────────── */
+
+/* 由 mobile_boot.js 注入到输入区顶部：拍照 / 扫码。
+   尺寸按 44px 触控做，颜色跟随主题变量；拿不到 dsh 变量时退回中性灰。 */
+html.wbx-mobile [data-wbx-attach] {
+  display: flex;
+  gap: 8px;
+  padding: 6px 12px 2px;
+  box-sizing: border-box;
+}
+
+html.wbx-mobile .wbx-attach-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 76px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-family: inherit;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--dsw-alias-label-primary, #111826);
+  background: var(--dsw-alias-bg-l2, rgba(127, 127, 127, 0.12));
+  /* 别让长按选中出现文本选择ui */
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+html.wbx-mobile .wbx-attach-btn:active {
+  transform: scale(0.97);
+  opacity: 0.85;
+}
+
+@media (prefers-color-scheme: dark) {
+  html.wbx-mobile .wbx-attach-btn {
+    color: #e9eef6;
+    background: rgba(255, 255, 255, 0.12);
+  }
+}
+
+/* ─────────────────────── 左上角按钮（接管后换的图标） ─────────────────────── */
+
+html.wbx-mobile [data-wbx-leading] .wbx-menu-icon-holder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  /* 跟随按钮自身的文字色，深色/浅色主题自动适配 */
+  color: inherit;
+}
+
+html.wbx-mobile #wbx-menu-icon {
+  display: block;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+}
+
+/* 接管后按钮本身至少 44×44，避免点到旁边的侧栏内容 */
+html.wbx-mobile [data-wbx-leading] {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* ─────────────────────────── 首帧守卫 ─────────────────────────── */
+
+/* 注入完成前不画任何东西。这是「不许先闪一下桌面三栏」的硬保证：
+   body 在 wbx-ready 之前不可见，注入脚本在同一次 runJavaScript 里先加
+   wbx-boot、末尾加 wbx-ready，所以隐藏窗口只有几十毫秒。
+   万一脚本根本没跑（context 还没建好），Dart 侧有 1.2s 的兜底：超时后
+   强制 runJavaScript 加 wbx-ready 并重试注入一次。CSS 不自己做超时 ——
+   animation 无法可靠地恢复 visibility，靠它兜底会真的白屏。 */
+html.wbx-boot:not(.wbx-ready) body {
+  visibility: hidden;
+}
+
+/* 骨架占位：注入期间给一个和原生骨架同色的底，避免白闪 */
+html.wbx-boot:not(.wbx-ready),
+html.wbx-boot:not(.wbx-ready) body {
+  background: #f6f8fb;
+}
+
+@media (prefers-color-scheme: dark) {
+  html.wbx-boot:not(.wbx-ready),
+  html.wbx-boot:not(.wbx-ready) body {
+    background: #0b0f16;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   0.1.8 适配层（基线 dsha 的 dsh-web-mobile + 鲸盒的四处差异）
+
+   1) 顶栏左上角是鲸盒的原生按钮：给顶栏留出 52px，把网页自带的那个隐藏。
+      原生按钮画在同一位置，点它弹鲸盒面板。不能只隐藏不补 padding，
+      否则标题会顶到按钮底下（两者重叠）。
+   2) 底部没有原生输入栏：输入框仍用网页的，附件一行（回形针注入）要
+      贴着 composer，键盘弹起时随视口一起上移，完整可见。
+   3) 安全区：顶部给状态栏、底部给手势条、横屏还要给左右（刘海）。
+   4) 高度一律用 dvh：键盘与地址栏会改变 vh，写死 px/vh 在横竖屏切换时错位。
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── 1 顶栏：让位给原生按钮，隐藏网页自带的 ───────────────────────── */
+html.wbx-mobile [class*='topStrip'] {
+  padding-left: calc(52px + env(safe-area-inset-left, 0px)) !important;
+  padding-top: env(safe-area-inset-top, 0px);
+  min-height: calc(44px + env(safe-area-inset-top, 0px)) !important;
+  box-sizing: border-box;
+}
+
+/* 座位节点与它的按钮一起隐藏：鲸盒的原生按钮已经在同一位置接管 */
+html.wbx-mobile [data-shell-leading],
+html.wbx-mobile [data-shell-leading] button,
+html.wbx-mobile [data-shell-leading] [role='button'],
+html.wbx-mobile [data-wbx-leading] {
+  display: none !important;
+}
+
+/* 认不出座位节点时的兜底：顶栏里的第一个按钮/角色按钮 */
+html.wbx-mobile [class*='topStrip'] > button:first-child,
+html.wbx-mobile [class*='topStrip'] > [role='button']:first-child,
+html.wbx-mobile [class*='topStrip'] > :first-child > button:first-child {
+  display: none !important;
+}
+
+/* ── 2 附件菜单：跟着 composer 走，不要自己粘视口底 ────────────────
+   0.1.8 第一版这里写成 `position: sticky; bottom: 0`，实测（真 dsh web）
+   把「拍照 / 扫码」拉到了屏幕左下角，与 composer 分离——因为它是
+   [data-shell-bottom] 的第一个子节点，本来就该跟着 composer 一起被
+   键盘顶起。改成静态布局 + 明确不粘底，位置由宿主决定。 */
+html.wbx-mobile [data-wbx-attach] {
+  position: static;
+  order: -1;
+  /* 安全区由 composer 自己在底部留；这一行在它上方，不再重复加底边距 */
+  padding-bottom: 2px;
+}
+
+/* ── 3 安全区：底部给手势条，横屏给左右 ───────────────────────────── */
+html.wbx-mobile [data-shell-bottom] {
+  padding-bottom: max(4px, env(safe-area-inset-bottom, 0px)) !important;
+  padding-left: max(0px, env(safe-area-inset-left, 0px));
+  padding-right: max(0px, env(safe-area-inset-right, 0px));
+}
+
+@media (orientation: landscape) {
+  html.wbx-mobile [class*='topStrip'] {
+    padding-left: calc(52px + env(safe-area-inset-left, 0px)) !important;
+    padding-right: max(8px, env(safe-area-inset-right, 0px));
+  }
+
+  html.wbx-mobile [data-shell-bottom] {
+    padding-left: max(8px, env(safe-area-inset-left, 0px));
+    padding-right: max(8px, env(safe-area-inset-right, 0px));
+  }
+}
+
+/* ── 4 dvh：可视高度以动态视口为准，字号下限仍 15px ───────────────── */
+html.wbx-mobile [data-shell-bottom] textarea,
+html.wbx-mobile [data-shell-bottom] input[type='text'],
+html.wbx-mobile [data-shell-bottom] [contenteditable='true'] {
+  font-size: max(15px, 1em);
+  line-height: 1.55;
+  max-height: 38dvh;
+}
+
+html.wbx-mobile [class*='panel'] {
+  max-height: 86dvh !important;
+}
+
+html.wbx-mobile [class*='terminal'],
+html.wbx-mobile [class*='console'],
+html.wbx-mobile [class*='logPane'] {
+  max-height: 52dvh !important;
+}
+
+/* 卡片高度跟着视口走，不写死 px（横屏时否则会顶掉 composer） */
+html.wbx-mobile [class*='card'] {
+  max-height: 70dvh;
+}
+
+/* 消息行距：鲸盒多一行顶栏，可视高度更短，靠行距而不是缩字号来省空间 */
+html.wbx-mobile [class*='message'] {
+  line-height: 1.55;
+}
+

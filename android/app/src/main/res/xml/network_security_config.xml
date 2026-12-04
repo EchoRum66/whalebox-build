@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  鲸盒的明文流量策略。
+
+  默认策略仍然禁止明文（Android 9+ 的行为），只有回环地址放行：
+  本地 dsh web 跑在 http://127.0.0.1:3080，没有 TLS，也不该为了它给整个
+  App 开 cleartextTraffic。真机连远程实例时请用 HTTPS 或自己加 domain。
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">::1</domain>
+        <!-- 开发期用 adb reverse 从宿主提供服务的场景，10.0.2.2 是 AVD 的宿主别名 -->
+        <domain includeSubdomains="false">10.0.2.2</domain>
+    </domain-config>
+</network-security-config>
