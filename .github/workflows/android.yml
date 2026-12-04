@@ -227,6 +227,7 @@ jobs:
           tooling/build-apk.sh \
             --build-name "${{ steps.version.outputs.name }}" \
             --release \
+            --no-split \
             --out build/dist
 
       - name: 打印产物与 sha256

@@ -25,6 +25,7 @@ cd "$ROOT"
 BUILD_NAME=""
 EMU=0
 RELEASE=1
+SPLIT=1
 OUT_DIR="$ROOT/build/dist"
 
 usage() {
@@ -57,6 +58,12 @@ while [ "$#" -gt 0 ]; do
       ;;
     --emu)
       EMU=1
+      shift
+      ;;
+    --no-split)
+      # 出单包（不按 ABI 拆）：拆包时 AGP 会给 arm64 加 +2000 的 versionCode 偏移，
+      # 与 pubspec 里写的 +2120 对不上，装回旧包就成了「降级」。CI 走这一支。
+      SPLIT=0
       shift
       ;;
     --release)
@@ -154,10 +161,15 @@ echo "[build] name=$BUILD_NAME  number=$VERSION_CODE  flavor=$FLAVOR  platform=$
 flutter pub get
 
 # shellcheck disable=SC2086
+SPLIT_ARGS=()
+if [ "$SPLIT" = "1" ]; then
+  SPLIT_ARGS+=(--split-per-abi)
+fi
+
 flutter build apk \
   "--$FLAVOR" \
   --target-platform "$TARGET_PLATFORM" \
-  --split-per-abi \
+  "${SPLIT_ARGS[@]}" \
   "--build-name=$BUILD_NAME" \
   "--build-number=$VERSION_CODE"
 
@@ -167,6 +179,11 @@ APK="$APK_DIR/app-$ABI-$FLAVOR.apk"
 
 if [ ! -f "$APK" ]; then
   APK="$(find "$APK_DIR" -maxdepth 1 -type f -name "app-$ABI-*.apk" 2>/dev/null | head -n 1 || true)"
+fi
+
+# 单包构建（--no-split）时没有 ABI 后缀
+if [ -z "$APK" ] || [ ! -f "$APK" ]; then
+  APK="$APK_DIR/app-$FLAVOR.apk"
 fi
 
 if [ -z "$APK" ] || [ ! -f "$APK" ]; then
