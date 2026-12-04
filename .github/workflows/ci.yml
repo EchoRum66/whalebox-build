@@ -1,4 +1,4 @@
-﻿name: CI
+name: CI
 
 # 轻量校验通道：PR 与 push 都只做静态分析与单测。
 # 明确不做：真机/模拟器运行、APK 构建、artifact 上传、Release 写入。
@@ -37,9 +37,23 @@ jobs:
       - name: 依赖安装
         run: flutter pub get
 
+      # 门槛是「0 error / 0 warning」。info 级提示（`package:flutter/material.dart`
+      # 在 3.47+ 的 deprecation 等）属于工程基线噪音：flutter analyze 会照样以非零
+      # 退出，但它们不该挡 CI。所以这里只把 error / warning 当失败。
       - name: 静态分析
-        # info 级提示（package:flutter/material.dart deprecated 等）是工程基线，不挡构建；error / warning 仍然失败。
-        run: flutter analyze --no-fatal-infos
+        run: |
+          set +e
+          flutter analyze --no-fatal-infos > analyze.log 2>&1
+          cat analyze.log
+          if grep -qE '^ *error +-' analyze.log; then
+            echo "::error::静态分析有 error"
+            exit 1
+          fi
+          if grep -qE '^ *warning +-' analyze.log; then
+            echo "::error::静态分析有 warning"
+            exit 1
+          fi
+          echo "静态分析：0 error / 0 warning"
 
       - name: 单元测试
         run: flutter test --reporter expanded
