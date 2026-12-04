@@ -2,18 +2,18 @@ name: Android APK
 
 # 触发策略:
 #   - push 到 main: 只构建 arm64 APK 并上传 artifact，不写 Release
-#   - workflow_dispatch 且 release=true: 额外创建 GitHub Release 并上传 APK
+#   - push v* tag: 构建并发 GitHub Release（ci-latest）
+#   - workflow_dispatch 且 release=true: 同上，手动触发
 # 日常只出 arm64；x64 包靠 tooling/build-apk.sh --emu 在本地/模拟器验证时出。
 on:
   push:
     branches: [ main ]
+    tags:
+      - 'v*'
     paths-ignore:
       - 'docs/**'
       - 'runtime/README.md'
       - '**.md'
-  push:
-    tags:
-      - 'v*'
   workflow_dispatch:
     inputs:
       release:
