@@ -233,6 +233,7 @@ jobs:
           ]
 
           beforeSettings { settings ->
+            // 插件解析（dev.flutter.flutter-plugin-loader 这类）走镜像。
             settings.pluginManagement {
               repositories {
                 mirrors.each { u -> maven { url = u } }
@@ -241,21 +242,14 @@ jobs:
                 mavenCentral()
               }
             }
-          }
-
-          allprojects {
-            buildscript {
+            // 依赖解析也加在 settings 层：往项目层加会被 RepositoriesMode.PREFER_SETTINGS 拒掉
+            // （之前那版在 allprojects 里加，Gradle 直接报 "repository 'maven' was added by project"）。
+            settings.dependencyResolutionManagement {
               repositories {
                 mirrors.each { u -> maven { url = u } }
                 google()
                 mavenCentral()
-                gradlePluginPortal()
               }
-            }
-            repositories {
-              mirrors.each { u -> maven { url = u } }
-              google()
-              mavenCentral()
             }
           }
           EOF
