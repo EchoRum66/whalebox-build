@@ -295,27 +295,27 @@ jobs:
           fi
           sha256sum $apks | tee apk-sha256.txt
 
-      - name: 创建 GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          # 固定叫 ci-latest：手机端取包只要认这一个地址，不用追每次的构建号。
-          # 同名 tag 已存在时 action 会原地更新那条 Release。
-          name: WhaleBox ci-latest（build ${{ github.run_number }}）
-          tag_name: ci-latest
-          target_commitish: ${{ github.sha }}
-          draft: false
-          prerelease: false
-          generate_release_notes: false
-          body: |
-            自动构建的 WhaleBox arm64 APK（最新一次）。
+      - name: 发布 ci-latest Release（存在则原地更新）
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN: ${{ github.run_number }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          apk="$(find artifacts -type f -name '*.apk' | head -n 1)"
+          [ -n "$apk" ] || { echo "::error::没有 apk"; exit 1; }
+          notes="自动构建的 WhaleBox arm64 APK（最新一次）。
 
-            - 构建号: ${{ github.run_number }}
-            - 提交: ${{ github.sha }}
-            - 目标 ABI: arm64-v8a
-            - 工作流: ${{ github.workflow }}
-
-            版本号与 sha256 见附件 apk-sha256.txt。
-          files: |
-            artifacts/**/*.apk
-            artifacts/**/apk-sha256.txt
-            apk-sha256.txt
+          - 构建号: ${RUN}
+          - 提交: ${SHA}
+          - 目标 ABI: arm64-v8a
+          - sha256 见 apk-sha256.txt"
+          if gh release view ci-latest >/dev/null 2>&1; then
+            echo "ci-latest 已存在，更新附件"
+            gh release upload ci-latest "$apk" apk-sha256.txt --clobber
+            gh release edit ci-latest --title "WhaleBox ci-latest（build ${RUN}）" --notes "$notes"
+          else
+            echo "创建 ci-latest"
+            gh release create ci-latest "$apk" apk-sha256.txt \
+              --title "WhaleBox ci-latest（build ${RUN}）" --notes "$notes" --target "$SHA"
+          fi
