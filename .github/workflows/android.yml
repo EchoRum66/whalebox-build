@@ -277,12 +277,20 @@ jobs:
       - name: 校验产物（拒绝 debug 签名的包）
         run: |
           set -euo pipefail
-          ls -lR artifacts
-          if ls artifacts/*-debug.apk > /dev/null 2>&1; then
+          # download-artifact 解出来的层级不保证扁平（merge-multiple 只在同名 artifact 上生效），
+          # 所以这里用 find 找 apk，不假设它就在 artifacts/ 根下。
+          ls -lR artifacts || true
+          apks="$(find artifacts -type f -name '*.apk' | sort)"
+          if [ -z "$apks" ]; then
+            echo "::error::artifact 里没有 apk"
+            exit 1
+          fi
+          echo "$apks"
+          if echo "$apks" | grep -q -- '-debug\.apk$'; then
             echo "::error::产物是 debug 签名包，拒绝发布；请先配置 KEYSTORE_BASE64 等 Secrets"
             exit 1
           fi
-          sha256sum artifacts/*.apk
+          sha256sum $apks | tee apk-sha256.txt
 
       - name: 创建 GitHub Release
         uses: softprops/action-gh-release@v2
@@ -304,5 +312,6 @@ jobs:
 
             版本号与 sha256 见附件 apk-sha256.txt。
           files: |
-            artifacts/*.apk
-            artifacts/apk-sha256.txt
+            artifacts/**/*.apk
+            artifacts/**/apk-sha256.txt
+            apk-sha256.txt
