@@ -1,8 +1,10 @@
-gradle-wrapper.jar
+# 下面三行是 Flutter 模板默认忽略的（假设本机 flutter 会补齐 gradle wrapper）。
+# CI 上没有这一步：缺 gradlew 时 `flutter build apk` 直接失败，所以这里改为入库。
+# gradle-wrapper.jar
+# /gradlew
+# /gradlew.bat
 /.gradle
 /captures/
-/gradlew
-/gradlew.bat
 /local.properties
 GeneratedPluginRegistrant.java
 .cxx/
@@ -10,5 +12,3 @@ GeneratedPluginRegistrant.java
 # Remember to never publicly share your keystore.
 # See https://flutter.dev/to/reference-keystore
 key.properties
-**/*.keystore
-**/*.jks
