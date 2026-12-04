@@ -1,4 +1,4 @@
-﻿name: Android APK
+name: Android APK
 
 # 触发策略:
 #   - push 到 main: 只构建 arm64 APK 并上传 artifact，不写 Release
@@ -287,18 +287,22 @@ jobs:
       - name: 创建 GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          name: WhaleBox build ${{ github.run_number }}
-          tag_name: whalebox-build-${{ github.run_number }}
+          # 固定叫 ci-latest：手机端取包只要认这一个地址，不用追每次的构建号。
+          # 同名 tag 已存在时 action 会原地更新那条 Release。
+          name: WhaleBox ci-latest（build ${{ github.run_number }}）
+          tag_name: ci-latest
           draft: false
           prerelease: false
-          generate_release_notes: true
+          generate_release_notes: false
           body: |
-            自动构建的 WhaleBox arm64 APK。
+            自动构建的 WhaleBox arm64 APK（最新一次）。
 
             - 构建号: ${{ github.run_number }}
             - 提交: ${{ github.sha }}
             - 目标 ABI: arm64-v8a
             - 工作流: ${{ github.workflow }}
+
+            版本号与 sha256 见附件 apk-sha256.txt。
           files: |
             artifacts/*.apk
             artifacts/apk-sha256.txt
