@@ -1,4 +1,4 @@
-name: CI
+﻿name: CI
 
 # 轻量校验通道：PR 与 push 都只做静态分析与单测。
 # 明确不做：真机/模拟器运行、APK 构建、artifact 上传、Release 写入。
@@ -38,7 +38,8 @@ jobs:
         run: flutter pub get
 
       - name: 静态分析
-        run: flutter analyze
+        # info 级提示（package:flutter/material.dart deprecated 等）是工程基线，不挡构建；error / warning 仍然失败。
+        run: flutter analyze --no-fatal-infos
 
       - name: 单元测试
         run: flutter test --reporter expanded
