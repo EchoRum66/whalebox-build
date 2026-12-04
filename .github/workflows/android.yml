@@ -311,8 +311,11 @@ jobs:
           - 目标 ABI: arm64-v8a
           - sha256 见 apk-sha256.txt"
           if gh release view ci-latest >/dev/null 2>&1; then
-            echo "ci-latest 已存在，更新附件"
-            gh release upload ci-latest "$apk" apk-sha256.txt --clobber
+            echo "ci-latest 已存在：先清掉旧附件，再传这一份（避免历史包混在里面被误装）"
+            for old in $(gh release view ci-latest --json assets -q '.assets[].name'); do
+              gh release delete-asset ci-latest "$old" --yes || true
+            done
+            gh release upload ci-latest "$apk" apk-sha256.txt
             gh release edit ci-latest --title "WhaleBox ci-latest（build ${RUN}）" --notes "$notes"
           else
             echo "创建 ci-latest"
