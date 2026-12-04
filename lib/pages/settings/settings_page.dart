@@ -4,14 +4,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/app_info.dart';
 import '../../core/whale_prefs.dart';
 import '../../theme/whale_theme.dart';
-import '../../web/web_session_provider.dart';
 import '../../widgets/settings_widgets.dart';
 import '../about/about_page.dart';
+import '../account/account_page.dart';
+import '../account/entry_url_page.dart';
 import '../hosts/hosts_page.dart';
 import '../market/market_page.dart';
 import '../permissions/permissions_page.dart';
 import '../permissions/phone_control_page.dart';
 import 'about_pages.dart';
+import 'account_card.dart';
 import 'ai_pages.dart';
 import 'appearance_pages.dart';
 
@@ -382,7 +384,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                           const SizedBox(height: 12),
                           const Padding(
                             padding: EdgeInsets.symmetric(horizontal: 20),
-                            child: AccountCard(),
+                            child: WhaleAccountCard(),
                           ),
                           const SizedBox(height: 6),
                           _LoginRow(onPush: _push),
@@ -502,7 +504,12 @@ class _Header extends StatelessWidget {
   }
 }
 
-/// 账号卡下面那两个登录入口：网页登录 / API Key。
+/// 账号卡下面那三个入口：登录 DeepSeek 账号 / 填入口地址 / API Key。
+///
+/// 「登录 DeepSeek 账号」与「填入口地址」是两件事（0.1.14 任务单 §三）：
+/// 前者拿余额、赠送额度与 API Key（走 Host 的 `account/*` OAuth）；
+/// 后者解决 dsh web 的 401（带 token 的地址换 cookie）。
+/// 0.1.13 里合成一个「网页登录」，点了画面不动——那是死按钮，这里拆开。
 class _LoginRow extends StatelessWidget {
   const _LoginRow({required this.onPush});
 
@@ -512,105 +519,48 @@ class _LoginRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
-      child: Row(
+      child: Column(
         children: <Widget>[
-          Expanded(
-            child: OutlinedButton.icon(
-              onPressed: () => onPush(const WebLoginPage()),
-              icon: const Icon(Icons.login_outlined, size: 17),
-              label: const Text('网页登录'),
-              style: OutlinedButton.styleFrom(
-                minimumSize: const Size.fromHeight(42),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: OutlinedButton.icon(
-              onPressed: () => onPush(const ApiKeyPage()),
-              icon: const Icon(Icons.key_outlined, size: 17),
-              label: const Text('API Key'),
-              style: OutlinedButton.styleFrom(
-                minimumSize: const Size.fromHeight(42),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// 网页登录：把 WebView 导航到 dsh 的登录入口，cookie 落在 WebView 里。
-class WebLoginPage extends ConsumerWidget {
-  const WebLoginPage({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
-    final prefs = ref.watch(whalePrefsProvider);
-    return Scaffold(
-      appBar: AppBar(title: const Text('网页登录')),
-      body: ListView(
-        padding: const EdgeInsets.only(bottom: 32),
-        children: <Widget>[
-          const WhalePageTitle(
-            title: '网页登录',
-            subtitle: '在 App 内的网页里完成 DeepSeek 授权。完成后 cookie 留在 WebView，之后冷启动免 token。',
-          ),
-          WhaleCard(
-            dividers: false,
+          Row(
             children: <Widget>[
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    SelectableText(
-                      '${prefs?.origin ?? 'http://127.0.0.1:3080'}/?login=1',
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        fontFamily: 'monospace',
-                        fontSize: 12,
-                        color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
-                      ),
+              Expanded(
+                child: FilledButton.icon(
+                  onPressed: () => onPush(const AccountPage()),
+                  icon: const Icon(Icons.person_outline, size: 17),
+                  label: const Text('登录 DeepSeek 账号'),
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size.fromHeight(42),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
                     ),
-                    const SizedBox(height: 12),
-                    WhalePrimaryButton(
-                      label: '打开网页登录',
-                      onPressed: () async {
-                        final origin = prefs?.origin ?? 'http://127.0.0.1:3080';
-                        await ref
-                            .read(webSessionProvider)
-                            .loadExternal('$origin/?login=1');
-                        if (!context.mounted) return;
-                        Navigator.of(context).popUntil((route) => route.isFirst);
-                        ScaffoldMessenger.maybeOf(context)
-                          ?..hideCurrentSnackBar()
-                          ..showSnackBar(
-                            const SnackBar(content: Text('在网页里完成登录，回来就是登录态')),
-                          );
-                      },
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: () => onPush(const EntryUrlPage()),
+                  icon: const Icon(Icons.link, size: 17),
+                  label: const Text('填入口地址'),
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size.fromHeight(42),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
                     ),
-                  ],
+                  ),
                 ),
               ),
             ],
           ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(24, 14, 24, 0),
-            child: Text(
-              '登录只需要做一次。之后哪怕换了 Wi-Fi、重启了手机，只要服务地址没变，'
-              '鲸盒都会用这张 cookie 直接进，不会让你再粘一次 token。',
-              style: theme.textTheme.bodySmall?.copyWith(
-                fontSize: 12,
-                height: 1.6,
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.45),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: () => onPush(const ApiKeyPage()),
+            icon: const Icon(Icons.key_outlined, size: 17),
+            label: const Text('API Key'),
+            style: OutlinedButton.styleFrom(
+              minimumSize: const Size.fromHeight(42),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
               ),
             ),
           ),
@@ -619,3 +569,7 @@ class WebLoginPage extends ConsumerWidget {
     );
   }
 }
+
+/// 0.1.13 的「网页登录」页已删除：它把主 WebView 送到 `${origin}/?login=1`，
+/// 那条地址永远是 401，所以点了画面不动。401 的正解是 [EntryUrlPage]
+/// （带 token 的地址），账号的正解是 [AccountPage]（Host 的 OAuth）。

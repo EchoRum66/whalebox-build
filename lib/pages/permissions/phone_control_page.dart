@@ -29,8 +29,6 @@ class PhoneControlPage extends ConsumerStatefulWidget {
 class _PhoneControlPageState extends ConsumerState<PhoneControlPage>
     with WidgetsBindingObserver {
   bool _loading = true;
-  bool _connected = false;
-  bool _enabled = false;
 
   /// 无障碍三态（照 dsh-go `PhoneControl.a11yState()`）：
   /// connected / enabled_not_connected / disabled。
@@ -101,8 +99,6 @@ class _PhoneControlPageState extends ConsumerState<PhoneControlPage>
     }
     if (!mounted) return;
     setState(() {
-      _connected = status.connected;
-      _enabled = status.enabled;
       _a11yState = status.state;
       _root = keeper['root'] == true;
       _lastResult = keeper['lastResult']?.toString() ?? '';

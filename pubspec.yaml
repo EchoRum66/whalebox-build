@@ -1,7 +1,7 @@
-﻿name: whalebox
+name: whalebox
 description: "WhaleBox — dsh web in a native shell: Flutter skeleton, WebView surface, native bridge."
 publish_to: 'none'
-version: 0.1.13+2130
+version: 0.1.14+2140
 
 environment:
   # dsh_client / dsh_remote 要求 ^3.11.0；relay 源码用了 3.12 的私有命名参数。

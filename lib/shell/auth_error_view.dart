@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../core/whale_prefs.dart';
+import '../pages/account/account_page.dart';
+import '../pages/account/entry_url_page.dart';
 import '../pages/hosts/hosts_page.dart';
 import '../pages/settings/settings_page.dart';
 import '../theme/whale_theme.dart';
@@ -11,10 +11,14 @@ import '../widgets/settings_widgets.dart';
 
 /// 网页 401/403 时的原生兜底页。
 ///
-/// 主路径不是「粘 token」：dsh web 的认证靠一张签名 cookie，第一次在 App 内
-/// 网页里登录（deepseek-account）或打开一次带 token 的地址之后就持久化了，
-/// 以后冷启动直接进。所以这一页只在「自动获取失败」时出现，且必须先说清
-/// 失败原因，再给三条出口：重试自动获取 / 网页登录 / 手动填写（高级）。
+/// 主路径不是「粘 token」：dsh web 的认证靠一张签名 cookie，打开一次带 token
+/// 的地址之后就持久化了，以后冷启动直接进。所以这一页只在「自动获取失败」时
+/// 出现，且必须先说清失败原因，再给出口。
+///
+/// 0.1.14 起两个出口彻底分开，不再合成一个「网页登录」死按钮：
+///  1. 「登录 DeepSeek 账号」→ 账号页（余额 / 赠送额度 / API Key / 充值），
+///     走 Host 的 `account/*` OAuth，**不解决**这个 401；
+///  2. 「填入口地址」→ 打开带 token 的地址换 cookie，**这才是** 401 的正解。
 class AuthErrorView extends ConsumerWidget {
   const AuthErrorView({super.key});
 
@@ -96,10 +100,15 @@ class AuthErrorView extends ConsumerWidget {
                 onPressed: () => session.reload(),
               ),
               const SizedBox(height: 10),
+              // 两个入口两回事，别再合成一个：
+              //  登录 DeepSeek 账号 → 余额/API Key/充值（账号页，走 Host 的 OAuth）
+              //  填入口地址       → 解决眼前这个 401（token 换 cookie）
               OutlinedButton.icon(
-                onPressed: () => _webLogin(context, ref),
-                icon: const Icon(Icons.login_outlined, size: 18),
-                label: const Text('网页登录'),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const AccountPage()),
+                ),
+                icon: const Icon(Icons.person_outline, size: 18),
+                label: const Text('登录 DeepSeek 账号'),
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size.fromHeight(48),
                   shape: RoundedRectangleBorder(
@@ -109,12 +118,16 @@ class AuthErrorView extends ConsumerWidget {
               ),
               const SizedBox(height: 6),
               TextButton(
-                onPressed: () => _manualEntry(context, ref, reason),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => EntryUrlPage(reason: reason),
+                  ),
+                ),
                 child: Text(
-                  '高级：手动填写入口地址',
+                  '填入口地址（解决这个 401）',
                   style: TextStyle(
                     fontSize: 13,
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.45),
+                    color: theme.colorScheme.onSurface.withValues(alpha: 0.55),
                   ),
                 ),
               ),
@@ -162,90 +175,6 @@ class AuthErrorView extends ConsumerWidget {
         ),
       ),
     );
-  }
-
-  Future<void> _webLogin(BuildContext context, WidgetRef ref) async {
-    final prefs = ref.read(whalePrefsProvider);
-    if (prefs == null) return;
-    await ref.read(webSessionProvider).loadExternal('${prefs.origin}/?login=1');
-  }
-
-  /// 高级：粘贴或手填一次性入口地址。留在最后，不做主路径。
-  Future<void> _manualEntry(
-    BuildContext context,
-    WidgetRef ref,
-    String reason,
-  ) async {
-    final controller = TextEditingController();
-    final result = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('入口地址'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            Text(
-              'dsh web 启动时会打印一条带 token 的完整地址。粘进来打开一次即可，'
-              '之后 cookie 会接管。',
-              style: Theme.of(dialogContext).textTheme.bodySmall?.copyWith(height: 1.5),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: controller,
-              minLines: 2,
-              maxLines: 4,
-              autocorrect: false,
-              decoration: const InputDecoration(
-                hintText: 'http://127.0.0.1:3080/?token=…',
-              ),
-            ),
-            if (reason.isNotEmpty) ...<Widget>[
-              const SizedBox(height: 8),
-              Text(
-                '当前失败原因：$reason',
-                style: Theme.of(dialogContext).textTheme.bodySmall?.copyWith(
-                      fontSize: 11.5,
-                      color: Theme.of(dialogContext).colorScheme.error,
-                    ),
-              ),
-            ],
-          ],
-        ),
-        actions: <Widget>[
-          TextButton(
-            onPressed: () async {
-              final data = await Clipboard.getData(Clipboard.kTextPlain);
-              final text = (data?.text ?? '').trim();
-              if (text.startsWith('http')) controller.text = text;
-            },
-            child: const Text('从剪贴板粘贴'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('取消'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text('打开'),
-          ),
-        ],
-      ),
-    );
-
-    if (result != true) return;
-    final text = controller.text.trim();
-    if (!text.startsWith('http://') && !text.startsWith('https://')) return;
-    final prefs = ref.read(whalePrefsProvider);
-    prefs?.bootUrl = text;
-    if (prefs != null && prefs.lastUrl.isEmpty) prefs.lastUrl = text;
-    await ref.read(webSessionProvider).loadExternal(text);
-    if (context.mounted) {
-      // 手动入口之后，若还是 401，用户可以直接去设置里看诊断。
-      Navigator.of(context).push(
-        MaterialPageRoute<void>(builder: (_) => const SettingsPage()),
-      );
-    }
   }
 }
 

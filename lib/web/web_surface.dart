@@ -341,7 +341,12 @@ class WebSession extends ChangeNotifier {
   /// 为什么要绕一圈：`/dsh-market/api/*` 在 DSH 自己的登录后面，原生
   /// HttpClient 没有那份 cookie（只有 WebView 有）。让页面 fetch 是唯一
   /// 不用把凭据复制到原生侧的路径。
-  Future<MarketFetchResult> fetchJson(String path, {Duration timeout = const Duration(seconds: 8)}) async {
+  Future<MarketFetchResult> fetchJson(
+    String path, {
+    Duration timeout = const Duration(seconds: 8),
+    String method = 'GET',
+    Object? body,
+  }) async {
     final controller = _controller;
     if (controller == null || !_pageReady) {
       return const MarketFetchResult(status: 0, body: '', error: '页面还没就绪');
@@ -350,8 +355,13 @@ class WebSession extends ChangeNotifier {
     final completer = Completer<MarketFetchResult>();
     _marketPending[id] = completer;
     try {
+      final opts = <String, Object?>{
+        if (method != 'GET') 'method': method,
+        if (body != null) 'body': jsonEncode(body),
+      };
+      final optsArg = opts.isEmpty ? '' : ', ${jsonEncode(opts)}';
       await controller.runJavaScript(
-        'window.__wbxFetchJson && window.__wbxFetchJson(${jsonEncode(path)}, ${jsonEncode(id)})',
+        'window.__wbxFetchJson && window.__wbxFetchJson(${jsonEncode(path)}, ${jsonEncode(id)}$optsArg)',
       );
       return await completer.future.timeout(timeout);
     } on TimeoutException {

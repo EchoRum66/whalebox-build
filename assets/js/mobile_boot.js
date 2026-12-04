@@ -517,13 +517,23 @@
     tick();
   }
 
-  /* ─────────────── 11. 同源取数（dshmarket API） ─────────────── */
+  /* ─────────────── 11. 同源取数（dshmarket API / account RPC） ─────────────── */
 
   // 原生侧 fetch 拿不到 WebView 的登录 cookie，所以由页面代取：同一个 origin、
   // 同一份 cookie，和 dsh 自己发请求没有区别。调用方给一个 id，回包按 id 送回。
-  window.__wbxFetchJson = function (path, id) {
+  //
+  // 0.1.14：多了第三个参数 opts（可选）。account/* 那组 RPC 是
+  // `POST /api/account/<method>` + JSON body，所以必须能带 method 和 body；
+  // 不传时仍然是原来的 GET，旧调用方（市场、/api/version）行为不变。
+  window.__wbxFetchJson = function (path, id, opts) {
     try {
-      fetch(path, { credentials: 'same-origin', headers: { accept: 'application/json' } })
+      var init = { credentials: 'same-origin', headers: { accept: 'application/json' } };
+      if (opts && opts.method) init.method = String(opts.method);
+      if (opts && typeof opts.body === 'string') {
+        init.body = opts.body;
+        init.headers['content-type'] = 'application/json';
+      }
+      fetch(path, init)
         .then(function (response) {
           return response.text().then(function (text) {
             var payload = { id: id, status: response.status, body: text };
