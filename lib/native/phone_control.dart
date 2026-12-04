@@ -89,18 +89,22 @@ class PhoneControl {
 
   final MethodChannel _channel;
 
-  /// 服务是否连上 / 用户是否在系统设置里勾选。
-  Future<({bool connected, bool enabled})> status() async {
+  /// 服务是否连上 / 用户是否在系统设置里勾选 / 三态。
+  ///
+  /// `state` 照 dsh-go 的 `PhoneControl.a11yState()`：
+  /// `connected`（已连上）/ `enabled_not_connected`（设置里开着但没连上）/ `disabled`（没开）。
+  Future<({bool connected, bool enabled, String state})> status() async {
     try {
       final result = await _channel.invokeMapMethod<String, Object?>('status');
       return (
         connected: result?['connected'] == true,
         enabled: result?['enabled'] == true,
+        state: result?['state']?.toString() ?? 'disabled',
       );
     } on MissingPluginException {
-      return (connected: false, enabled: false);
+      return (connected: false, enabled: false, state: 'disabled');
     } on PlatformException {
-      return (connected: false, enabled: false);
+      return (connected: false, enabled: false, state: 'disabled');
     }
   }
 

@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+
+import '../onboarding_ui/backdrop.dart';
+import '../onboarding_ui/onboarding_scaffold.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -37,6 +40,9 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
   final PageController _pages = PageController();
   int _index = 0;
   static const int _stepCount = 3;
+
+  /// 本屏开始时间：步骤条只在刚进来那次填动画。
+  DateTime? _since = DateTime.now();
 
   SetupMode? _mode;
 
@@ -156,57 +162,72 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Scaffold(
-      backgroundColor: theme.scaffoldBackgroundColor,
-      body: SafeArea(
-        child: Stack(
-          children: <Widget>[
-            Column(
-              children: <Widget>[
-                const SizedBox(height: 12),
-                WhaleProgressDots(current: _index, total: _stepCount),
-                Expanded(
-                  child: PageView(
-                    controller: _pages,
-                    physics: const NeverScrollableScrollPhysics(),
-                    onPageChanged: (index) => setState(() => _index = index),
-                    children: <Widget>[
-                      _WelcomeStep(onStart: _next),
-                      _ModeStep(
-                        selected: _mode,
-                        onSelect: (mode) => setState(() => _mode = mode),
+    // 外框照 dsh-go 的 OnboardingScaffold：竖渐变背景 + 顶栏 56dp 里居中的分段步骤条。
+    // 内容仍是鲸盒自己的三屏（欢迎 / 选方式 / 权限），底部按钮仍用 Positioned 锚住
+    // ——那条注释里写过原因：放进 Column 或套 SafeArea 都会出现「看得见点不动」。
+    return AppBackdrop(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        body: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 440),
+              child: Column(
+                children: <Widget>[
+                  SizedBox(
+                    height: 56,
+                    width: double.infinity,
+                    child: Center(
+                      child: OnboardingStepBar(
+                        step: _index + 1,
+                        steps: _stepCount,
+                        animate: _since != null &&
+                            DateTime.now().difference(_since!) < const Duration(milliseconds: 400),
                       ),
-                      _PermissionStep(
-                        capabilities: _capabilities,
-                        status: _status,
-                        selected: _selected,
-                        onToggle: (cap, value) {
-                          setState(() {
-                            if (value) {
-                              _selected.add(cap);
-                            } else {
-                              _selected.remove(cap);
-                            }
-                          });
-                        },
-                      ),
-                    ],
+                    ),
                   ),
-                ),
-              ],
+                  Expanded(
+                    child: PageView(
+                      controller: _pages,
+                      physics: const NeverScrollableScrollPhysics(),
+                      onPageChanged: (index) => setState(() {
+                        _index = index;
+                        _since = DateTime.now();
+                      }),
+                      children: <Widget>[
+                        _WelcomeStep(onStart: _next),
+                        _ModeStep(
+                          selected: _mode,
+                          onSelect: (mode) => setState(() => _mode = mode),
+                        ),
+                        _PermissionStep(
+                          capabilities: _capabilities,
+                          status: _status,
+                          selected: _selected,
+                          onToggle: (cap, value) {
+                            setState(() {
+                              if (value) {
+                                _selected.add(cap);
+                              } else {
+                                _selected.remove(cap);
+                              }
+                            });
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                  // 底部按钮留在流里（不是 Positioned 浮层）：外框已经给了 440 列与安全区，
+                  // 这里只补 12 的底距。之前那版 Positioned 是为了绕开 PageView 的命中问题，
+                  // 现在按钮在 Column 末尾、不在 PageView 里，不存在那个坑。
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(24, 0, 24, 12),
+                    child: _bottomActions(theme),
+                  ),
+                ],
+              ),
             ),
-            // 底部按钮用 Positioned 浮在 PageView 之上。
-            //
-            // 试过两种更"正常"的写法都点不动：放进 Column 的最后一个子项
-            // （高度不够时溢出到边界外，溢出部分不参与命中测试），以及套一层
-            // SafeArea（同样落空）。Positioned 明确锚在底部，命中测试必然优先。
-            Positioned(
-              left: WhaleMetrics.gutter,
-              right: WhaleMetrics.gutter,
-              bottom: 12,
-              child: _bottomActions(theme),
-            ),
-          ],
+          ),
         ),
       ),
     );

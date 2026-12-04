@@ -70,6 +70,8 @@ class MainActivity : FlutterActivity() {
                         mapOf(
                             "connected" to (service != null),
                             "enabled" to WhaleAccessibilityService.isEnabled(this),
+                            // 三态：connected / enabled_not_connected / disabled（照 dsh-go 的 a11yState）
+                            "state" to WhaleAccessibilityService.state(this),
                         ),
                     )
                     "keeperStatus" -> result.success(

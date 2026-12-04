@@ -318,8 +318,20 @@ class WhaleAccessibilityService : AccessibilityService() {
          *
          * 与 dsh-go 相同，用 component 精确比对：字符串里出现包名不等于我们的
          * 服务被启用（一个包可以有多个无障碍服务）。
+         *
+         * 0.1.13：先看总开关 `ACCESSIBILITY_ENABLED`。总开关是 0 时列表里的残留项
+         * 不算数——那正是「显示开着但从来没绑定」的来源（dsh-go PhoneA11yService.isEnabled）。
          */
         fun isEnabled(context: android.content.Context): Boolean {
+            val master = try {
+                android.provider.Settings.Secure.getInt(
+                    context.contentResolver,
+                    android.provider.Settings.Secure.ACCESSIBILITY_ENABLED,
+                )
+            } catch (_: Exception) {
+                0
+            }
+            if (master != 1) return false
             val list = try {
                 android.provider.Settings.Secure.getString(
                     context.contentResolver,
@@ -332,6 +344,18 @@ class WhaleAccessibilityService : AccessibilityService() {
             return list.split(':').any { entry ->
                 android.content.ComponentName.unflattenFromString(entry.trim()) == me
             }
+        }
+
+        /**
+         * 三态（照 dsh-go `PhoneControl.a11yState()`）：
+         *  CONNECTED             服务已连上（instance 非空）
+         *  ENABLED_NOT_CONNECTED 设置里开着，但系统还没 bind（或刚被回收）
+         *  DISABLED              真的没开
+         */
+        fun state(context: android.content.Context): String = when {
+            instance != null -> "connected"
+            isEnabled(context) -> "enabled_not_connected"
+            else -> "disabled"
         }
     }
 }

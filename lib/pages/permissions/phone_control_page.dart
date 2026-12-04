@@ -31,6 +31,10 @@ class _PhoneControlPageState extends ConsumerState<PhoneControlPage>
   bool _loading = true;
   bool _connected = false;
   bool _enabled = false;
+
+  /// 无障碍三态（照 dsh-go `PhoneControl.a11yState()`）：
+  /// connected / enabled_not_connected / disabled。
+  String _a11yState = 'disabled';
   bool _root = false;
   String _lastResult = '';
   String _command = '';
@@ -99,6 +103,7 @@ class _PhoneControlPageState extends ConsumerState<PhoneControlPage>
     setState(() {
       _connected = status.connected;
       _enabled = status.enabled;
+      _a11yState = status.state;
       _root = keeper['root'] == true;
       _lastResult = keeper['lastResult']?.toString() ?? '';
       _command = keeper['command']?.toString() ?? '';
@@ -150,11 +155,16 @@ class _PhoneControlPageState extends ConsumerState<PhoneControlPage>
   Widget build(BuildContext context) {
     final prefs = ref.watch(whalePrefsProvider);
     final theme = Theme.of(context);
-    final capability = ref.watch(capabilityStatusProvider(WhaleCapability.accessibility));
-    final granted = capability.value?.granted ?? false;
-    final statusText = _loading
+    // 以 Settings.Secure 的三态为准（AccessibilityManager 那条路可能比设置慢半拍，
+    // 之前的「开了显示未开」就是只看连接态造成的）。
+    final bool a11yOn = _a11yState != 'disabled';
+    final String statusText = _loading
         ? '读取中…'
-        : (granted ? '已开启' : (_enabled ? '需要授权' : '未开启'));
+        : switch (_a11yState) {
+            'connected' => '已开启',
+            'enabled_not_connected' => '已开启，等待系统绑定',
+            _ => '未开启',
+          };
 
     return Scaffold(
       appBar: AppBar(title: const Text('手机操控')),
@@ -172,11 +182,18 @@ class _PhoneControlPageState extends ConsumerState<PhoneControlPage>
                 title: '手机操控',
                 subtitle: statusText,
                 showArrow: false,
-                iconColor: granted ? const Color(0xFF3C9A82) : WhalePalette.warning,
-                switchValue: granted,
+                iconColor: a11yOn ? const Color(0xFF3C9A82) : WhalePalette.warning,
+                switchValue: a11yOn,
                 switchEnabled: !_busy,
                 onSwitchChanged: (value) async {
                   if (value) {
+                    // 设置里已经开着、只是没绑上：这里当成「重试」——重读一次状态，
+                    // 别把用户甩到系统设置里再找一遍（dsh-go 的 ENABLED_NOT_CONNECTED 同样语义）。
+                    if (_a11yState == 'enabled_not_connected') {
+                      await _refresh();
+                      _toast('已重新读取：${statusText == '已开启' ? '已绑定' : '仍在等待系统绑定'}');
+                      return;
+                    }
                     await ref.read(capabilityServiceProvider).request(WhaleCapability.accessibility);
                   } else {
                     await ref.read(capabilityServiceProvider).openSystemSettings(WhaleCapability.accessibility);
@@ -222,7 +239,11 @@ class _PhoneControlPageState extends ConsumerState<PhoneControlPage>
                 subtitle: _lastResult.isEmpty
                     ? '常驻检查每 8 秒一次；被强停后需要重新打开鲸盒'
                     : _lastResult,
-                trailingText: _connected ? '已绑定' : (_enabled ? '未绑定' : '未开启'),
+                trailingText: switch (_a11yState) {
+                  'connected' => '已绑定',
+                  'enabled_not_connected' => '未绑定',
+                  _ => '未开启',
+                },
                 showArrow: false,
               ),
               WhaleRow(

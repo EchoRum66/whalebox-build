@@ -50,7 +50,9 @@ class AuthErrorView extends ConsumerWidget {
               ),
               const SizedBox(height: 20),
               Text(
-                '自动获取失败',
+                // 401 不等于「获取失败」：服务已经就绪，只差认证一次（dsh-go 从来不会
+                // 把这一状态说成失败，它自己拉起 dsh web 并抓 token，用户全程无感）。
+                '服务已就绪，需要认证一次',
                 textAlign: TextAlign.center,
                 style: theme.textTheme.headlineSmall?.copyWith(
                   fontSize: 22,
@@ -77,7 +79,7 @@ class AuthErrorView extends ConsumerWidget {
                     padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
                     child: Text(
                       '鲸盒先试着用上次的会话直接进。失败常见于：服务刚重启、'
-                      '端口变了、cookie 被清掉。第一次只需要在这里登录一次，'
+                      '端口变了、cookie 被清掉。第一次只需要在这里认证一次，'
                       '之后冷启动不会再来这一页。',
                       style: theme.textTheme.bodyMedium?.copyWith(
                         fontSize: 13.5,
