@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 /// 所有敏感串的存取口。
@@ -112,3 +113,13 @@ class Secrets {
     }
   }
 }
+
+/// DeepSeek API Key 的只读视图。
+///
+/// 为什么要有它：设置页那一行要显示 `sk-…xxxx`，而写 Key 的只有 [Secrets]。
+/// 保存成功后 `ref.invalidate(apiKeyProvider)`，所有读它的地方（设置页的行、
+/// 账号页的副标题）立刻拿到新值——不用各自维护一份缓存。
+final apiKeyProvider = FutureProvider<String>((ref) async {
+  final key = await const Secrets().readDeepSeekKey();
+  return key.trim();
+});

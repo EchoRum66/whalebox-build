@@ -68,6 +68,25 @@ class _MarketPageState extends ConsumerState<MarketPage>
         _ => const GithubTopicSource(),
       };
 
+  /// 本地过滤后的列表。
+  ///
+  /// 0.1.15 的问题是搜索框只在「回车」时才去请求数据源（GitHub 那边还会限流），
+  /// 用户打的字没有任何即时反馈。现在按 name / description / author / tags
+  /// 在本地筛，输入即过滤，不再依赖后端。
+  List<PluginEntry> get _visible {
+    final query = _search.text.trim().toLowerCase();
+    if (query.isEmpty) return _entries;
+    return _entries
+        .where(
+          (entry) =>
+              entry.name.toLowerCase().contains(query) ||
+              entry.description.toLowerCase().contains(query) ||
+              entry.author.toLowerCase().contains(query) ||
+              entry.tags.any((tag) => tag.toLowerCase().contains(query)),
+        )
+        .toList(growable: false);
+  }
+
   Future<void> _reload() async {
     if (_sourceIndex == 1 && _customIndex.trim().isEmpty) {
       setState(() {
@@ -197,6 +216,8 @@ class _MarketPageState extends ConsumerState<MarketPage>
                         _reload();
                       },
                       onSearch: _reload,
+                      // 输入即过滤（本地），不等回车也不打网络。
+                      onQueryChanged: (_) => setState(() {}),
                       onCustomIndexCommitted: _saveCustomIndex,
                     ),
                     if (_loading) const LinearProgressIndicator(minHeight: 2),
@@ -229,6 +250,7 @@ class _MarketPageState extends ConsumerState<MarketPage>
   }
 
   Widget _buildList(ThemeData theme) {
+    final visible = _visible;
     if (_entries.isEmpty && !_loading && _error == null) {
       return Center(
         child: Text(
@@ -243,10 +265,10 @@ class _MarketPageState extends ConsumerState<MarketPage>
       onRefresh: _reload,
       child: ListView.separated(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-        itemCount: _entries.length,
+        itemCount: visible.length,
         separatorBuilder: (_, __) => const SizedBox(height: 8),
         itemBuilder: (context, index) {
-          final entry = _entries[index];
+          final entry = visible[index];
           return _PluginCard(entry: entry, onTap: () => _showDetail(entry));
         },
       ),
@@ -254,6 +276,11 @@ class _MarketPageState extends ConsumerState<MarketPage>
   }
 
   void _showDetail(PluginEntry entry) {
+    // 条目只有两类：有 .zip 下载地址的（plugin）能装到本机；只有仓库地址的
+    // （project）不该给安装按钮——0.1.15 点「安装到本机」才报「这是项目页」，
+    // 等于让用户先撞一次墙。判定就用索引给的 downloadUrl，不猜。
+    final download = (entry.downloadUrl ?? '').trim();
+    final installable = download.toLowerCase().endsWith('.zip');
     String? message;
     bool busy = false;
     bool ok = false;
@@ -303,8 +330,11 @@ class _MarketPageState extends ConsumerState<MarketPage>
                 ],
                 const SizedBox(height: 16),
                 Text(
-                  '安装到本机：下载 .zip → 解到 App 私有目录 → 网页刷新后由 dsh 加载。'
-                  '已经在 dshmarket 里的插件，直接在网页市场里装/更新更稳。',
+                  installable
+                      ? '安装到本机：下载 .zip → 解到 App 私有目录 → 网页刷新后由 dsh 加载。'
+                          '已经在 dshmarket 里的插件，直接在网页市场里装/更新更稳。'
+                      : '这个条目只给了仓库地址，没有可安装的 .zip 包。'
+                          '回到发布页找 Release 里的 .zip 资产，或者直接在网页市场里装。',
                   style: theme.textTheme.bodySmall?.copyWith(
                     height: 1.5,
                     color: theme.colorScheme.onSurface.withValues(alpha: 0.55),
@@ -326,52 +356,64 @@ class _MarketPageState extends ConsumerState<MarketPage>
                           ),
                           const SizedBox(height: 10),
                         ],
-                        FilledButton.icon(
-                          onPressed: busy
-                              ? null
-                              : () async {
-                                  setSheet(() {
-                                    busy = true;
-                                    message = null;
-                                  });
-                                  final result = await PluginInstaller.install(
-                                    entry,
-                                    sourceLabel: _source.label,
-                                  );
-                                  if (!innerContext.mounted) return;
-                                  setSheet(() {
-                                    busy = false;
-                                    ok = result.ok;
-                                    message = result.ok
-                                        ? '已安装到本机：${result.plugin!.name}'
-                                        : result.reason;
-                                  });
-                                  if (result.ok) {
-                                    final prefs = ref.read(whalePrefsProvider);
-                                    final ids = <String>{
-                                      ...?prefs?.installedPlugins,
-                                      result.plugin!.id,
-                                    }.toList();
-                                    await prefs?.setInstalledPlugins(ids);
-                                  }
-                                },
-                          icon: busy
-                              ? const SizedBox(
-                                  width: 16,
-                                  height: 16,
-                                  child: CircularProgressIndicator(strokeWidth: 2),
-                                )
-                              : const Icon(Icons.download_outlined, size: 18),
-                          label: Text(busy ? '正在安装…' : '安装到本机'),
-                        ),
+                        if (installable)
+                          FilledButton.icon(
+                            onPressed: busy
+                                ? null
+                                : () async {
+                                    setSheet(() {
+                                      busy = true;
+                                      message = null;
+                                    });
+                                    final result = await PluginInstaller.install(
+                                      entry,
+                                      sourceLabel: _source.label,
+                                    );
+                                    if (!innerContext.mounted) return;
+                                    setSheet(() {
+                                      busy = false;
+                                      ok = result.ok;
+                                      message = result.ok
+                                          ? '已安装到本机：${result.plugin!.name}'
+                                          : result.reason;
+                                    });
+                                    if (result.ok) {
+                                      final prefs = ref.read(whalePrefsProvider);
+                                      final ids = <String>{
+                                        ...?prefs?.installedPlugins,
+                                        result.plugin!.id,
+                                      }.toList();
+                                      await prefs?.setInstalledPlugins(ids);
+                                      // 让「已安装」Tab 与设置页的计数立刻跟上。
+                                      if (mounted) setState(() {});
+                                    }
+                                  },
+                            icon: busy
+                                ? const SizedBox(
+                                    width: 16,
+                                    height: 16,
+                                    child: CircularProgressIndicator(strokeWidth: 2),
+                                  )
+                                : const Icon(Icons.download_outlined, size: 18),
+                            label: Text(busy ? '正在安装…' : '安装到本机'),
+                          ),
+                        if (!installable)
+                          FilledButton.icon(
+                            onPressed: () {
+                              Navigator.of(innerContext).pop();
+                              _openInWeb(entry);
+                            },
+                            icon: const Icon(Icons.open_in_new_outlined, size: 18),
+                            label: const Text('打开仓库页'),
+                          ),
                         const SizedBox(height: 6),
                         TextButton.icon(
                           onPressed: () {
                             Navigator.of(innerContext).pop();
                             _openInWeb(entry);
                           },
-                          icon: const Icon(Icons.open_in_new_outlined, size: 16),
-                          label: const Text('打开项目页 / dsh 市场'),
+                          icon: const Icon(Icons.storefront_outlined, size: 16),
+                          label: const Text('去 dsh 网页市场装/更新'),
                         ),
                       ],
                     );
@@ -492,6 +534,7 @@ class _SourceBar extends StatelessWidget {
     required this.customIndex,
     required this.onSourceChanged,
     required this.onSearch,
+    required this.onQueryChanged,
     required this.onCustomIndexCommitted,
   });
 
@@ -500,6 +543,7 @@ class _SourceBar extends StatelessWidget {
   final String customIndex;
   final ValueChanged<int> onSourceChanged;
   final VoidCallback onSearch;
+  final ValueChanged<String> onQueryChanged;
   final ValueChanged<String> onCustomIndexCommitted;
 
   @override
@@ -512,9 +556,11 @@ class _SourceBar extends StatelessWidget {
           TextField(
             controller: searchController,
             textInputAction: TextInputAction.search,
+            onChanged: onQueryChanged,
             onSubmitted: (_) => onSearch(),
             decoration: InputDecoration(
               hintText: '搜索插件名或描述',
+              prefixIcon: const Icon(Icons.search, size: 18),
               suffixIcon: IconButton(
                 icon: const Icon(Icons.arrow_forward_outlined, size: 18),
                 onPressed: onSearch,

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -39,6 +40,10 @@ class _PhoneControlPageState extends ConsumerState<PhoneControlPage>
   bool _busy = false;
   String _overlayState = 'hidden';
 
+  /// 上一次开关失败的原因（service-not-connected / no-overlay-permission /
+  /// overlay-failed）。显示在悬浮条那一行的副标题里，用户不用猜。
+  String? _overlayReason;
+
   String _overlayLabel() => switch (_overlayState) {
         'running' => '运行中',
         'paused' => '已暂停',
@@ -46,21 +51,84 @@ class _PhoneControlPageState extends ConsumerState<PhoneControlPage>
         _ => '未显示',
       };
 
+  /// 悬浮条是否真的在屏幕上。读原生 state，不读偏好里的布尔值。
+  bool get _overlayVisible => _overlayState != 'hidden' && _overlayState != 'stopped';
+
+  String _overlaySubtitle() {
+    final base = '悬浮条上也能暂停或停止 · 当前：${_overlayLabel()}';
+    return switch (_overlayReason) {
+      'no-overlay-permission' => '$base\n上次失败：缺少「显示在其他应用上层」权限',
+      'service-not-connected' => '$base\n上次失败：无障碍服务未连接',
+      'overlay-failed' => '$base\n上次失败：系统拒绝了加窗请求',
+      _ => base,
+    };
+  }
+
   Future<void> _toggleOverlay(bool value) async {
     final prefs = ref.read(whalePrefsProvider);
+    final control = ref.read(phoneControlProvider);
     setState(() => _busy = true);
-    final result = await ref.read(phoneControlProvider).overlayShow(value);
+
+    // 开关点下去之前先把「能不能」问清楚：没有 SYSTEM_ALERT_WINDOW 的机型上
+    // addView 必抛 BadToken，以前这里一声不响地把状态留在「未显示」。
+    if (value) {
+      final can = await control.canDrawOverlays();
+      if (!mounted) return;
+      if (!can) {
+        setState(() => _busy = false);
+        prefs?.a11yOverlay = false;
+        _toastAction(
+          '悬浮条要「显示在其他应用上层」权限',
+          '去开启',
+          control.openOverlaySettings,
+        );
+        return;
+      }
+    }
+
+    final result = await control.overlayShow(value);
     if (!mounted) return;
+    final state = result['state']?.toString() ?? 'hidden';
+    final reason = result['reason']?.toString();
+    final detail = result['detail']?.toString();
     setState(() {
       _busy = false;
-      _overlayState = result['state']?.toString() ?? (value ? 'running' : 'hidden');
+      _overlayState = state;
+      _overlayReason = reason;
     });
-    if (value && result['connected'] != true) {
-      _toast('无障碍还没连上，先打开手机操控');
+
+    if (value && state == 'hidden') {
+      switch (reason) {
+        case 'no-overlay-permission':
+          _toastAction('没有「显示在其他应用上层」权限', '去开启', control.openOverlaySettings);
+        case 'service-not-connected':
+          _toast('无障碍服务还没连上，先在系统设置里开启「鲸盒手机操控」');
+        case 'overlay-failed':
+          _toast('悬浮条没能显示：${detail ?? '系统拒绝了这次加窗'}');
+        default:
+          _toast('悬浮条没能显示（原因未知），读到状态仍是「未显示」');
+      }
+      prefs?.a11yOverlay = false;
       return;
     }
-    prefs?.a11yOverlay = value;
+
+    // 只有真的挂上（running / paused）才记偏好；hide 之后一律回落。
+    prefs?.a11yOverlay = value && state != 'hidden';
+    if (!value) _toast('悬浮条已收起');
     if (mounted) setState(() {});
+  }
+
+  /// 带动作按钮的提示（「去开启」跳系统设置）。
+  void _toastAction(String message, String label, Future<void> Function() action) {
+    ScaffoldMessenger.maybeOf(context)
+      ?..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(message),
+          duration: const Duration(seconds: 6),
+          action: SnackBarAction(label: label, onPressed: () => unawaited(action())),
+        ),
+      );
   }
 
   @override
@@ -245,9 +313,9 @@ class _PhoneControlPageState extends ConsumerState<PhoneControlPage>
               WhaleRow(
                 icon: Icons.picture_in_picture_alt_outlined,
                 title: '悬浮条',
-                subtitle: '悬浮条上也能暂停或停止 · 当前：${_overlayLabel()}',
+                subtitle: _overlaySubtitle(),
                 showArrow: false,
-                switchValue: prefs?.a11yOverlay ?? false,
+                switchValue: _overlayVisible,
                 switchEnabled: !_busy,
                 onSwitchChanged: _toggleOverlay,
               ),

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../account/account_api.dart' show maskApiKey;
 import '../../core/app_info.dart';
+import '../../core/secrets.dart' show apiKeyProvider;
 import '../../core/whale_prefs.dart';
 import '../../theme/whale_theme.dart';
 import '../../widgets/settings_widgets.dart';
@@ -510,13 +512,18 @@ class _Header extends StatelessWidget {
 /// 前者拿余额、赠送额度与 API Key（走 Host 的 `account/*` OAuth）；
 /// 后者解决 dsh web 的 401（带 token 的地址换 cookie）。
 /// 0.1.13 里合成一个「网页登录」，点了画面不动——那是死按钮，这里拆开。
-class _LoginRow extends StatelessWidget {
+///
+/// 0.1.16：API Key 那一行要显示 `sk-…xxxx`（B5）。值来自 [apiKeyProvider]，
+/// 保存后它被 invalidate，所以这里永远是最新值，不用自己缓存。
+class _LoginRow extends ConsumerWidget {
   const _LoginRow({required this.onPush});
 
   final void Function(Widget page) onPush;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final key = ref.watch(apiKeyProvider).asData?.value ?? '';
+    final label = key.isEmpty ? 'API Key' : 'API Key · ${maskApiKey(key)}';
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
       child: Column(
@@ -556,7 +563,7 @@ class _LoginRow extends StatelessWidget {
           OutlinedButton.icon(
             onPressed: () => onPush(const ApiKeyPage()),
             icon: const Icon(Icons.key_outlined, size: 17),
-            label: const Text('API Key'),
+            label: Text(label),
             style: OutlinedButton.styleFrom(
               minimumSize: const Size.fromHeight(42),
               shape: RoundedRectangleBorder(

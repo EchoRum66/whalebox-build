@@ -104,14 +104,14 @@ class NativeServices {
 
     if (source == ImageSource.camera) {
       final status = await Permission.camera.request();
-      if (status.isPermanentlyDenied) {
-        throw const BridgeException(
-          BridgeErrorCode.denied,
-          '相机权限被永久拒绝，请到系统设置里打开',
-        );
-      }
       if (!status.isGranted) {
-        throw const BridgeException(BridgeErrorCode.denied, '没有相机权限');
+        // 0.1.15 的问题：这里直接抛 denied，网页层 catch 到之后什么都没做，
+        // 用户点了「拍照」却像按了块石头。现在先把话说清楚再抛。
+        await _notifyPermissionBlocked('相机', permanent: status.isPermanentlyDenied);
+        throw BridgeException(
+          BridgeErrorCode.denied,
+          status.isPermanentlyDenied ? '相机权限被永久拒绝，请到系统设置里打开' : '没有相机权限',
+        );
       }
     }
 
@@ -161,8 +161,44 @@ class NativeServices {
     return result;
   }
 
-  // ─────────────────────────── scan ───────────────────────────
+  /// 权限被拒时的统一提示：任何情况下都要有反馈，不能静默。
+  ///
+  /// 普通拒绝给「去设置」；永久拒绝（勾了不再询问）文案更明确——只能去
+  /// 应用详情页手动打开。两个动作都落到 `openAppDetailsSettings`。
+  Future<void> _notifyPermissionBlocked(String what, {bool permanent = false}) async {
+    // 优先用根 ScaffoldMessenger（桥调用没有自己的 context）：
+    // 0.1.15「点拍照没反应」就是局部 ScaffoldMessenger 取不到后静默丢掉了。
+    final messenger = AppKeys.messenger.currentState ??
+        (AppKeys.navigator.currentContext is BuildContext
+            ? ScaffoldMessenger.maybeOf(AppKeys.navigator.currentContext!)
+            : null);
+    if (messenger == null) {
+      debugPrint('NativeServices: 权限提示没有可用的 ScaffoldMessenger（$what）');
+      return;
+    }
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            permanent ? '$what权限被永久拒绝，请到应用详情页里手动打开' : '$what没有授权，无法继续',
+          ),
+          duration: const Duration(seconds: 6),
+          action: SnackBarAction(
+            label: '去设置',
+            onPressed: () => unawaited(
+              const MethodChannel('io.github.echorum66.whalebox/capability')
+                  .invokeMethod<bool>('openAppDetailsSettings')
+                  .catchError((Object _) => false),
+            ),
+          ),
+        ),
+      );
+  }
 
+  /// 兜底 context（根 navigator 还没挂时用；返回 null 表示确实没有）。
+
+  // ─────────────────────────── scan ───────────────────────────
   /// 扫码。推到原生扫码页，用户扫到或返回。
   ///
   /// 返回：`{code, format}`。
@@ -173,6 +209,7 @@ class NativeServices {
     }
     final status = await Permission.camera.request();
     if (!status.isGranted) {
+      await _notifyPermissionBlocked('相机', permanent: status.isPermanentlyDenied);
       throw const BridgeException(BridgeErrorCode.denied, '没有相机权限，无法扫码');
     }
 

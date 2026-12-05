@@ -6,6 +6,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -465,20 +466,22 @@ class WebSession extends ChangeNotifier {
   ///  * 用户取消 → 返回空列表，网页收不到 change 事件，草稿原样保留。
   Future<List<String>> _pickForWebView(FileSelectorParams params) async {
     final generation = _chooserGeneration;
-    final controller = _controller;
-    final urlBefore = controller == null ? null : await controller.currentUrl();
     final picked = await _pickForWebViewInner(params);
     // 选的过程中页面跳走了：这批文件不属于现在这页，丢掉。
     if (generation != _chooserGeneration) {
       debugPrint('WebSession: 文件选择期间页面已跳转，结果作废');
       return const <String>[];
     }
-    if (controller != null) {
-      final urlAfter = await controller.currentUrl();
-      if (urlAfter != urlBefore) return const <String>[];
-    }
     // 只回传真实存在、或 content:// 的地址；app 私有路径与插件脏数据一律不交出去。
-    return picked.where((path) => _acceptableFileResult(path)).toList(growable: false);
+    final accepted = picked.where((path) => _acceptableFileResult(path)).toList(growable: false);
+    // 0.1.15 这里是「回来发现 currentUrl() 变了就整批作废」——拍照/选图会短暂
+    // 让 WebView 报出别的 URL（相机 Activity 期间），于是一张图都回不去。
+    // 现在只认「文档代」这一条：代没变就交回 files[0]。
+    debugPrint(
+      'WebSession: file chooser 结果 ${picked.length} 个，可回传 ${accepted.length} 个'
+      '${accepted.isEmpty ? '' : ' → ${accepted.first}'}',
+    );
+    return accepted;
   }
 
   bool _acceptableFileResult(String raw) {
@@ -568,10 +571,31 @@ class WebSession extends ChangeNotifier {
         imageQuality: 85,
       );
       if (picked == null) return const <String>[]; // 用户按了返回
-      return <String>[picked.path];
+      return <String>[await _stageAttachment(picked.path)];
     } catch (error) {
       debugPrint('WebSession: 拍照失败 $error');
       return const <String>[];
+    }
+  }
+
+  /// 把相机/相册给的临时文件搬进 App 自己的 cache 目录再交给 WebView。
+  ///
+  /// 两个理由：image_picker 的临时文件可能在下一次调用时被覆盖；WebView 的
+  /// file input 拿到路径后会立刻异步读，路径中途失效就等于「没选文件」。
+  Future<String> _stageAttachment(String source) async {
+    try {
+      final file = File(source);
+      if (!await file.exists()) return source;
+      final dir = await getTemporaryDirectory();
+      final out = Directory('${dir.path}/wb-attach');
+      if (!await out.exists()) await out.create(recursive: true);
+      final name = source.split(RegExp(r'[/\\]')).last;
+      final target = File('${out.path}/$name');
+      await file.copy(target.path);
+      return target.path;
+    } catch (error) {
+      debugPrint('WebSession: 附件落地失败（用原路径）$error');
+      return source;
     }
   }
 
@@ -584,7 +608,7 @@ class WebSession extends ChangeNotifier {
         imageQuality: 85,
       );
       if (picked == null) return const <String>[];
-      return <String>[picked.path];
+      return <String>[await _stageAttachment(picked.path)];
     } catch (error) {
       debugPrint('WebSession: 选图失败 $error');
       return const <String>[];
@@ -611,14 +635,17 @@ class WebSession extends ChangeNotifier {
 
   /// 权限被拒时的提示：必须带「去设置」，否则用户就卡在这一步了。
   Future<void> _notifyPermissionDenied(String what) async {
-    final context = AppKeys.navigator.currentContext;
-    if (context == null) return;
-    final messenger = ScaffoldMessenger.maybeOf(context);
+    final messenger = AppKeys.messenger.currentState;
+    if (messenger == null) {
+      debugPrint('WebSession: 权限提示没有可用的 ScaffoldMessenger（$what）');
+      return;
+    }
     messenger
-      ?..hideCurrentSnackBar()
+      ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
           content: Text('$what没有授权，无法继续'),
+          duration: const Duration(seconds: 6),
           action: SnackBarAction(
             label: '去设置',
             onPressed: () {

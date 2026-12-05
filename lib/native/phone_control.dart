@@ -242,6 +242,31 @@ class PhoneControl {
       return false;
     }
   }
+
+  // ── 悬浮窗权限（走 capability 通道，挂在 Activity 上）──────────────
+
+  static const MethodChannel _capability =
+      MethodChannel('io.github.echorum66.whalebox/capability');
+
+  /// 系统是否允许「显示在其他应用上层」。没有这条权限，悬浮条根本加不了窗。
+  Future<bool> canDrawOverlays() async {
+    try {
+      return await _capability.invokeMethod<bool>('canDrawOverlays') ?? false;
+    } on MissingPluginException {
+      return false;
+    } on PlatformException {
+      return false;
+    }
+  }
+
+  /// 跳到系统的「显示在其他应用上层」页（部分 ROM 落到应用详情页）。
+  Future<void> openOverlaySettings() async {
+    try {
+      await _capability.invokeMethod<Object?>('openOverlaySettings');
+    } catch (_) {
+      // 设置页打不开也不影响主流程，UI 会提示原因。
+    }
+  }
 }
 
 /// 手机操控 provider。

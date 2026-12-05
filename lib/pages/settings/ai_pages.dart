@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../account/account_api.dart' show maskApiKey;
 import '../../core/engine_version.dart';
 import '../../core/secrets.dart';
 import '../../core/whale_prefs.dart';
@@ -707,14 +708,43 @@ class _ApiKeyPageState extends ConsumerState<ApiKeyPage> {
   }
 
   Future<void> _save() async {
+    final value = _key.text.trim();
     setState(() => _saving = true);
-    await _secrets.writeDeepSeekKey(_key.text);
-    if (!mounted) return;
-    setState(() => _saving = false);
+    try {
+      await _secrets.writeDeepSeekKey(value);
+      // 写完立刻回读：Key 存的是 Android Keystore 加密盘，写失败（密钥轮换、
+      // 存储满、ROM 限制）也可能一声不响。不回读就会出现「提示已保存、实际还是旧值」。
+      final readBack = (await _secrets.readDeepSeekKey()).trim();
+      if (!mounted) return;
+      setState(() => _saving = false);
+      if (readBack != value) {
+        _showResult('保存失败：写入后回读不一致（系统密钥库没有接受这次写入）', ok: false);
+        return;
+      }
+      ref.invalidate(apiKeyProvider);
+      _showResult(
+        value.isEmpty ? '已清空 API Key' : '已保存并回读校验：$_masked(value)',
+        ok: true,
+      );
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _saving = false);
+      _showResult('保存失败：$error', ok: false);
+    }
+  }
+
+  void _showResult(String message, {required bool ok}) {
+    setState(() {
+      _ok = ok;
+      _result = message;
+    });
     ScaffoldMessenger.maybeOf(context)
       ?..hideCurrentSnackBar()
-      ..showSnackBar(const SnackBar(content: Text('已保存到系统密钥库')));
+      ..showSnackBar(SnackBar(content: Text(message)));
   }
+
+  /// `sk-…bdc3`：与账号页同一个口径（`maskApiKey`）。
+  static String _masked(String key) => maskApiKey(key);
 
   Future<void> _test() async {
     setState(() {

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'app_keys.dart';
 import 'core/boot_clock.dart';
 import 'core/whale_prefs.dart';
 import 'onboarding/onboarding_flow.dart';
@@ -41,6 +42,14 @@ class WhaleBoxApp extends ConsumerWidget {
     return MaterialApp(
       title: '鲸盒',
       debugShowCheckedModeBanner: false,
+      // 根 ScaffoldMessenger：网页发起的桥调用没有 BuildContext（只是 JS 回调），
+      // 权限被拒的提示必须靠它才浮得出来——0.1.15「点拍照没反应」就是取不到
+      // 局部 ScaffoldMessenger 后静默丢掉了。
+      scaffoldMessengerKey: AppKeys.messenger,
+      // 根 Navigator：网页发起的文件选择/扫码要走它推原生页。没有它
+      // `AppKeys.navigator.currentContext` 恒为 null，`onShowFileSelector`
+      // 会直接回空数组——0.1.15「拍照后输入框没有图」的根因就在这里。
+      navigatorKey: AppKeys.navigator,
       theme: cachedLightTheme,
       darkTheme: cachedDarkTheme,
       themeMode: themeMode,

@@ -1,0 +1,2010 @@
+{
+  "events": [{
+    "sourceScreenId": "0",
+    "destinationScreenId": "1",
+    "startTimeSeconds": 10.123,
+    "endTimeSeconds": 11.350999999999999,
+    "executionResult": "SUCCESS",
+    "launch": {
+    }
+  }, {
+    "sequence": 1,
+    "sourceScreenId": "1",
+    "destinationScreenId": "2",
+    "startTimeSeconds": 12.184,
+    "endTimeSeconds": 14.128,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.4",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "开始"
+      }
+    }
+  }, {
+    "sequence": 2,
+    "sourceScreenId": "2",
+    "destinationScreenId": "3",
+    "startTimeSeconds": 15.264,
+    "endTimeSeconds": 16.389,
+    "executionResult": "SUCCESS",
+    "monkey": {
+      "tapCount": 1
+    }
+  }, {
+    "sequence": 3,
+    "sourceScreenId": "3",
+    "destinationScreenId": "4",
+    "startTimeSeconds": 17.434,
+    "endTimeSeconds": 18.225,
+    "executionResult": "SUCCESS",
+    "monkey": {
+      "tapCount": 1
+    }
+  }, {
+    "sequence": 4,
+    "sourceScreenId": "4",
+    "destinationScreenId": "5",
+    "startTimeSeconds": 19.006,
+    "endTimeSeconds": 19.954,
+    "executionResult": "SUCCESS",
+    "monkey": {
+      "tapCount": 1
+    }
+  }, {
+    "sequence": 5,
+    "sourceScreenId": "5",
+    "destinationScreenId": "6",
+    "startTimeSeconds": 20.752,
+    "endTimeSeconds": 22.369,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.5",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "继续"
+      }
+    }
+  }, {
+    "sequence": 6,
+    "sourceScreenId": "6",
+    "destinationScreenId": "6",
+    "startTimeSeconds": 23.176,
+    "endTimeSeconds": 24.802,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.4",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View",
+        "contentDescription": "跟随系统"
+      }
+    }
+  }, {
+    "sequence": 7,
+    "sourceScreenId": "6",
+    "destinationScreenId": "6",
+    "startTimeSeconds": 25.553,
+    "endTimeSeconds": 26.892,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.3",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View",
+        "contentDescription": "深色"
+      }
+    }
+  }, {
+    "sequence": 8,
+    "sourceScreenId": "6",
+    "destinationScreenId": "7",
+    "startTimeSeconds": 27.63,
+    "endTimeSeconds": 29.218,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.6",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "继续"
+      }
+    }
+  }, {
+    "sequence": 9,
+    "sourceScreenId": "7",
+    "destinationScreenId": "7",
+    "startTimeSeconds": 29.84,
+    "endTimeSeconds": 31.43,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.6",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.CheckBox",
+        "androidClassName": "android.widget.CheckBox",
+        "contentDescription": "通知\n把网页里的提醒推到系统通知栏"
+      }
+    }
+  }, {
+    "sequence": 10,
+    "sourceScreenId": "7",
+    "destinationScreenId": "7",
+    "startTimeSeconds": 32.069,
+    "endTimeSeconds": 33.646,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.2",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.CheckBox",
+        "androidClassName": "android.widget.CheckBox",
+        "contentDescription": "相机\n用来拍照并作为附件发进对话"
+      }
+    }
+  }, {
+    "sequence": 11,
+    "sourceScreenId": "7",
+    "destinationScreenId": "8",
+    "startTimeSeconds": 34.295,
+    "endTimeSeconds": 35.904,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.10",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "跳过"
+      }
+    }
+  }, {
+    "sequence": 12,
+    "sourceScreenId": "8",
+    "destinationScreenId": "9",
+    "startTimeSeconds": 37.334,
+    "endTimeSeconds": 38.901,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.5",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "登录 DeepSeek 账号"
+      }
+    }
+  }, {
+    "sequence": 13,
+    "sourceScreenId": "9",
+    "destinationScreenId": "10",
+    "startTimeSeconds": 39.615,
+    "endTimeSeconds": 41.167,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.11",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "其他服务商"
+      }
+    }
+  }, {
+    "sequence": 14,
+    "sourceScreenId": "10",
+    "destinationScreenId": "10",
+    "startTimeSeconds": 41.49,
+    "endTimeSeconds": 43.06,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.0.1.0",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "粘贴"
+      }
+    }
+  }, {
+    "sequence": 15,
+    "sourceScreenId": "10",
+    "destinationScreenId": "11",
+    "startTimeSeconds": 43.407,
+    "endTimeSeconds": 44.962,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.0.1.4",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "保存"
+      }
+    }
+  }, {
+    "sequence": 16,
+    "sourceScreenId": "11",
+    "destinationScreenId": "11",
+    "startTimeSeconds": 45.32,
+    "endTimeSeconds": 46.875,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.0.1.0",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "粘贴"
+      }
+    }
+  }, {
+    "sequence": 17,
+    "sourceScreenId": "11",
+    "destinationScreenId": "11",
+    "startTimeSeconds": 47.195,
+    "endTimeSeconds": 48.786,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.0.1.4",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "保存"
+      }
+    }
+  }, {
+    "sequence": 18,
+    "sourceScreenId": "11",
+    "destinationScreenId": "12",
+    "startTimeSeconds": 49.131,
+    "endTimeSeconds": 50.692,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.0.1.1",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "显示"
+      }
+    }
+  }, {
+    "sequence": 19,
+    "sourceScreenId": "12",
+    "destinationScreenId": "13",
+    "startTimeSeconds": 51.004,
+    "endTimeSeconds": 54.69,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TYPE_TEXT",
+      "childSequence": "0.0.0.0.0.0.0.0.1.0.1",
+      "targetDetails": {
+        "className": "android.widget.EditText",
+        "androidClassName": "android.widget.EditText"
+      }
+    }
+  }, {
+    "sequence": 20,
+    "sourceScreenId": "13",
+    "destinationScreenId": "13",
+    "startTimeSeconds": 55.083,
+    "endTimeSeconds": 56.575,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.0.1.3",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "测试"
+      }
+    }
+  }, {
+    "sequence": 21,
+    "sourceScreenId": "13",
+    "destinationScreenId": "10",
+    "startTimeSeconds": 56.902,
+    "endTimeSeconds": 58.461,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.0.1.1",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "隐藏"
+      }
+    }
+  }, {
+    "sequence": 22,
+    "sourceScreenId": "10",
+    "destinationScreenId": "13",
+    "startTimeSeconds": 58.785,
+    "endTimeSeconds": 60.359,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.0.1.1",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "显示"
+      }
+    }
+  }, {
+    "sequence": 23,
+    "sourceScreenId": "13",
+    "destinationScreenId": "9",
+    "startTimeSeconds": 60.705,
+    "endTimeSeconds": 62.287,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.0",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "Back"
+      }
+    }
+  }, {
+    "sequence": 24,
+    "sourceScreenId": "9",
+    "destinationScreenId": "9",
+    "startTimeSeconds": 63.07,
+    "endTimeSeconds": 64.677,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.8",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "登录 DeepSeek 账号"
+      }
+    }
+  }, {
+    "sequence": 25,
+    "sourceScreenId": "9",
+    "destinationScreenId": "8",
+    "startTimeSeconds": 65.414,
+    "endTimeSeconds": 67.021,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.7",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "关闭"
+      }
+    }
+  }, {
+    "sequence": 26,
+    "sourceScreenId": "8",
+    "destinationScreenId": "10",
+    "startTimeSeconds": 67.812,
+    "endTimeSeconds": 69.416,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.8",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "其他服务商"
+      }
+    }
+  }, {
+    "sequence": 27,
+    "sourceScreenId": "10",
+    "destinationScreenId": "10",
+    "startTimeSeconds": 69.705,
+    "endTimeSeconds": 70.986,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.0.1.3",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "测试"
+      }
+    }
+  }, {
+    "sequence": 28,
+    "sourceScreenId": "10",
+    "destinationScreenId": "10",
+    "startTimeSeconds": 71.326,
+    "endTimeSeconds": 73.918,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TYPE_TEXT",
+      "childSequence": "0.0.0.0.0.0.0.0.1.0.1",
+      "targetDetails": {
+        "className": "android.widget.EditText",
+        "androidClassName": "android.widget.EditText"
+      }
+    }
+  }, {
+    "sequence": 29,
+    "sourceScreenId": "10",
+    "destinationScreenId": "8",
+    "startTimeSeconds": 74.247,
+    "endTimeSeconds": 75.815,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.0",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "Back"
+      }
+    }
+  }, {
+    "sequence": 30,
+    "sourceScreenId": "8",
+    "destinationScreenId": "14",
+    "startTimeSeconds": 76.551,
+    "endTimeSeconds": 78.111,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.7",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "连到已有的 DSH 服务"
+      }
+    }
+  }, {
+    "sequence": 31,
+    "sourceScreenId": "14",
+    "destinationScreenId": "14",
+    "startTimeSeconds": 78.856,
+    "endTimeSeconds": 83.345,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TYPE_TEXT",
+      "childSequence": "0.0.0.0.0.0.0.0.1.2",
+      "targetDetails": {
+        "className": "android.widget.EditText",
+        "androidClassName": "android.widget.EditText",
+        "textLabel": "http://127.0.0.1:3080"
+      }
+    }
+  }, {
+    "sequence": 32,
+    "sourceScreenId": "14",
+    "destinationScreenId": "8",
+    "startTimeSeconds": 84.059,
+    "endTimeSeconds": 85.672,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "返回"
+      }
+    }
+  }, {
+    "sequence": 33,
+    "sourceScreenId": "8",
+    "destinationScreenId": "10",
+    "startTimeSeconds": 86.467,
+    "endTimeSeconds": 88.067,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.6",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "用 API Key"
+      }
+    }
+  }, {
+    "sequence": 34,
+    "sourceScreenId": "10",
+    "destinationScreenId": "11",
+    "startTimeSeconds": 88.392,
+    "endTimeSeconds": 89.992,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.0.1.4",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "保存"
+      }
+    }
+  }, {
+    "sequence": 35,
+    "sourceScreenId": "11",
+    "destinationScreenId": "10",
+    "startTimeSeconds": 90.307,
+    "endTimeSeconds": 93.346,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TYPE_TEXT",
+      "childSequence": "0.0.0.0.0.0.0.0.1.0.1",
+      "targetDetails": {
+        "className": "android.widget.EditText",
+        "androidClassName": "android.widget.EditText"
+      }
+    }
+  }, {
+    "sequence": 36,
+    "sourceScreenId": "10",
+    "destinationScreenId": "11",
+    "startTimeSeconds": 93.641,
+    "endTimeSeconds": 95.229,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.0.1.4",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "保存"
+      }
+    }
+  }, {
+    "sequence": 37,
+    "sourceScreenId": "11",
+    "destinationScreenId": "11",
+    "startTimeSeconds": 95.565,
+    "endTimeSeconds": 96.836,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.0.1.3",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "测试"
+      }
+    }
+  }, {
+    "sequence": 38,
+    "sourceScreenId": "11",
+    "destinationScreenId": "8",
+    "startTimeSeconds": 97.131,
+    "endTimeSeconds": 98.523,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.0",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "Back"
+      }
+    }
+  }, {
+    "sequence": 39,
+    "sourceScreenId": "8",
+    "destinationScreenId": "15",
+    "startTimeSeconds": 99.225,
+    "endTimeSeconds": 100.366,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.9",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "跳过（稍后在 设置 › 主机 里填）"
+      }
+    }
+  }, {
+    "sequence": 40,
+    "sourceScreenId": "15",
+    "destinationScreenId": "15",
+    "startTimeSeconds": 100.632,
+    "endTimeSeconds": 102.204,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.2",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "刷新"
+      }
+    }
+  }, {
+    "sequence": 41,
+    "sourceScreenId": "15",
+    "destinationScreenId": "16",
+    "startTimeSeconds": 102.55,
+    "endTimeSeconds": 104.123,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.0",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View",
+        "contentDescription": "回到网页"
+      }
+    }
+  }, {
+    "sequence": 42,
+    "sourceScreenId": "16",
+    "destinationScreenId": "17",
+    "startTimeSeconds": 105.045,
+    "endTimeSeconds": 106.911,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View"
+      }
+    }
+  }, {
+    "sequence": 43,
+    "sourceScreenId": "17",
+    "destinationScreenId": "18",
+    "startTimeSeconds": 107.188,
+    "endTimeSeconds": 108.758,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.4",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View",
+        "contentDescription": "主机\n本机 / 远程 · 局域网、SSH、DSH Remote"
+      }
+    }
+  }, {
+    "sequence": 44,
+    "sourceScreenId": "18",
+    "destinationScreenId": "19",
+    "startTimeSeconds": 109.1,
+    "endTimeSeconds": 112.193,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "SWIPE",
+      "childSequence": "0.0.0.0.0.0.0.0.3.0",
+      "targetDetails": {
+        "className": "android.widget.ScrollView",
+        "androidClassName": "android.widget.ScrollView"
+      }
+    }
+  }, {
+    "sequence": 45,
+    "sourceScreenId": "19",
+    "destinationScreenId": "18",
+    "startTimeSeconds": 112.584,
+    "endTimeSeconds": 115.656,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "SWIPE",
+      "childSequence": "0.0.0.0.0.0.0.0.3.0",
+      "targetDetails": {
+        "className": "android.widget.ScrollView",
+        "androidClassName": "android.widget.ScrollView"
+      }
+    }
+  }, {
+    "sequence": 46,
+    "sourceScreenId": "18",
+    "destinationScreenId": "18",
+    "startTimeSeconds": 116.067,
+    "endTimeSeconds": 117.941,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.3.0.11.0",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Switch",
+        "androidClassName": "android.widget.Switch"
+      }
+    }
+  }, {
+    "sequence": 47,
+    "sourceScreenId": "18",
+    "destinationScreenId": "20",
+    "startTimeSeconds": 118.301,
+    "endTimeSeconds": 119.875,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.2",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "连接设置"
+      }
+    }
+  }, {
+    "sequence": 48,
+    "sourceScreenId": "20",
+    "destinationScreenId": "21",
+    "startTimeSeconds": 120.203,
+    "endTimeSeconds": 121.96,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.2",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "扫码添加电脑"
+      }
+    }
+  }, {
+    "sequence": 49,
+    "sourceScreenId": "21",
+    "destinationScreenId": "21",
+    "startTimeSeconds": 122.761,
+    "endTimeSeconds": 124.945,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.3",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "切换摄像头"
+      }
+    }
+  }, {
+    "sequence": 50,
+    "sourceScreenId": "21",
+    "destinationScreenId": "21",
+    "startTimeSeconds": 126.386,
+    "endTimeSeconds": 127.932,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.2",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "手电筒"
+      }
+    }
+  }, {
+    "sequence": 51,
+    "sourceScreenId": "21",
+    "destinationScreenId": "22",
+    "startTimeSeconds": 129.475,
+    "endTimeSeconds": 131.042,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.0",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button"
+      }
+    }
+  }, {
+    "sequence": 52,
+    "sourceScreenId": "22",
+    "destinationScreenId": "23",
+    "startTimeSeconds": 131.382,
+    "endTimeSeconds": 132.93,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "刷新状态"
+      }
+    }
+  }, {
+    "sequence": 53,
+    "sourceScreenId": "23",
+    "destinationScreenId": "21",
+    "startTimeSeconds": 133.225,
+    "endTimeSeconds": 134.832,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.3.0.6",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View",
+        "contentDescription": "扫码添加电脑\n电脑端打开 DSH Remote，扫它显示的配对码"
+      }
+    }
+  }, {
+    "sequence": 54,
+    "sourceScreenId": "21",
+    "destinationScreenId": "23",
+    "startTimeSeconds": 135.614,
+    "endTimeSeconds": 137.852,
+    "executionResult": "SUCCESS",
+    "system": {
+      "type": "BACK"
+    }
+  }, {
+    "sequence": 55,
+    "sourceScreenId": "23",
+    "destinationScreenId": "20",
+    "startTimeSeconds": 138.18,
+    "endTimeSeconds": 139.755,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.2",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "连接设置"
+      }
+    }
+  }, {
+    "sequence": 56,
+    "sourceScreenId": "20",
+    "destinationScreenId": "24",
+    "startTimeSeconds": 140.09,
+    "endTimeSeconds": 140.618,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.1.0",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View",
+        "contentDescription": "Scrim"
+      }
+    }
+  }, {
+    "sequence": 57,
+    "sourceScreenId": "24",
+    "destinationScreenId": "25",
+    "startTimeSeconds": 140.984,
+    "endTimeSeconds": 142.586,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View",
+        "contentDescription": "回到网页"
+      }
+    }
+  }, {
+    "sequence": 58,
+    "sourceScreenId": "25",
+    "destinationScreenId": "17",
+    "startTimeSeconds": 142.961,
+    "endTimeSeconds": 144.867,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View"
+      }
+    }
+  }, {
+    "sequence": 59,
+    "sourceScreenId": "17",
+    "destinationScreenId": "17",
+    "startTimeSeconds": 145.162,
+    "endTimeSeconds": 146.489,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.0",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "Dismiss"
+      }
+    }
+  }, {
+    "sequence": 60,
+    "sourceScreenId": "17",
+    "destinationScreenId": "26",
+    "startTimeSeconds": 147.504,
+    "endTimeSeconds": 148.053,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.1.0",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View",
+        "contentDescription": "Scrim"
+      }
+    }
+  }, {
+    "sequence": 61,
+    "sourceScreenId": "26",
+    "destinationScreenId": "17",
+    "startTimeSeconds": 148.416,
+    "endTimeSeconds": 150.358,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View"
+      }
+    }
+  }, {
+    "sequence": 62,
+    "sourceScreenId": "17",
+    "destinationScreenId": "27",
+    "startTimeSeconds": 150.651,
+    "endTimeSeconds": 152.26,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.3",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View",
+        "contentDescription": "App 设置\n账号与余额 · 能力授权 · 外观与启动"
+      }
+    }
+  }, {
+    "sequence": 63,
+    "sourceScreenId": "27",
+    "destinationScreenId": "28",
+    "startTimeSeconds": 152.623,
+    "endTimeSeconds": 155.987,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "SWIPE",
+      "childSequence": "0.0.0.0.0.0.0.0.3.0.0",
+      "targetDetails": {
+        "className": "android.widget.ScrollView",
+        "androidClassName": "android.widget.ScrollView"
+      }
+    }
+  }, {
+    "sequence": 64,
+    "sourceScreenId": "28",
+    "destinationScreenId": "29",
+    "startTimeSeconds": 156.348,
+    "endTimeSeconds": 157.917,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.3.0.0.0.0",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View",
+        "contentDescription": "手机操控\n看屏幕、帮你点按，随时可以停\n关"
+      }
+    }
+  }, {
+    "sequence": 65,
+    "sourceScreenId": "29",
+    "destinationScreenId": "30",
+    "startTimeSeconds": 158.273,
+    "endTimeSeconds": 158.872,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.0.3.4",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View",
+        "contentDescription": "诊断\n导出诊断包（版本、设备、日志、最近一次崩溃，不含 Key 与令牌）"
+      }
+    }
+  }, {
+    "sequence": 66,
+    "sourceScreenId": "30",
+    "destinationScreenId": "31",
+    "startTimeSeconds": 159.242,
+    "endTimeSeconds": 161.606,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "LONG_PRESS",
+      "childSequence": "0.0.0.0.1.0.0.0.0.0.2.0",
+      "targetDetails": {
+        "resourceName": "android:id/item",
+        "className": "android.widget.LinearLayout",
+        "androidClassName": "android.widget.LinearLayout"
+      }
+    }
+  }, {
+    "sequence": 67,
+    "sourceScreenId": "31",
+    "destinationScreenId": "30",
+    "startTimeSeconds": 161.981,
+    "endTimeSeconds": 163.531,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.2.0.0.1.0",
+      "targetDetails": {
+        "className": "android.widget.LinearLayout",
+        "androidClassName": "android.widget.LinearLayout"
+      }
+    }
+  }, {
+    "sequence": 68,
+    "sourceScreenId": "30",
+    "destinationScreenId": "32",
+    "startTimeSeconds": 163.905,
+    "endTimeSeconds": 165.237,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.1.0.0.0.0.0.0.1.0",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "resourceName": "android:id/chooser_nearby_button",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "textLabel": "快速分享"
+      }
+    }
+  }, {
+    "sequence": 69,
+    "sourceScreenId": "32",
+    "destinationScreenId": "33",
+    "startTimeSeconds": 166.406,
+    "endTimeSeconds": 167.987,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.3.5",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View"
+      }
+    }
+  }, {
+    "sequence": 70,
+    "sourceScreenId": "33",
+    "destinationScreenId": "34",
+    "startTimeSeconds": 168.438,
+    "endTimeSeconds": 169.553,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.2.0",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View"
+      }
+    }
+  }, {
+    "sequence": 71,
+    "sourceScreenId": "34",
+    "destinationScreenId": "35",
+    "startTimeSeconds": 170.547,
+    "endTimeSeconds": 172.096,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View"
+      }
+    }
+  }, {
+    "sequence": 72,
+    "sourceScreenId": "35",
+    "destinationScreenId": "36",
+    "startTimeSeconds": 172.456,
+    "endTimeSeconds": 173.783,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View"
+      }
+    }
+  }, {
+    "sequence": 73,
+    "sourceScreenId": "36",
+    "destinationScreenId": "37",
+    "startTimeSeconds": 174.257,
+    "endTimeSeconds": 174.806,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.2",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View"
+      }
+    }
+  }, {
+    "sequence": 74,
+    "sourceScreenId": "37",
+    "destinationScreenId": "36",
+    "startTimeSeconds": 175.216,
+    "endTimeSeconds": 176.503,
+    "executionResult": "SUCCESS",
+    "isRoboscriptActive": true,
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.1.0.1.1",
+      "targetDetails": {
+        "resourceName": "com.google.android.gms:id/account_name",
+        "className": "android.widget.TextView",
+        "androidClassName": "android.widget.TextView",
+        "textLabel": "XHF6QMAYFXXOJ3OO45EMMM3YTM-00@cloudtestlabaccounts.com"
+      }
+    }
+  }, {
+    "startTimeSeconds": 176.503,
+    "endTimeSeconds": 176.503,
+    "roboscriptFinished": {
+      "reason": "END_OF_SCRIPT"
+    }
+  }, {
+    "sequence": 75,
+    "sourceScreenId": "36",
+    "destinationScreenId": "36",
+    "startTimeSeconds": 176.875,
+    "endTimeSeconds": 181.939,
+    "executionResult": "SUCCESS",
+    "isRoboscriptActive": true,
+    "wait": {
+      "durationSeconds": 5.0
+    }
+  }, {
+    "sequence": 76,
+    "sourceScreenId": "36",
+    "destinationScreenId": "38",
+    "startTimeSeconds": 182.316,
+    "endTimeSeconds": 183.918,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.4",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View"
+      }
+    }
+  }, {
+    "sequence": 77,
+    "sourceScreenId": "38",
+    "destinationScreenId": "39",
+    "startTimeSeconds": 184.421,
+    "endTimeSeconds": 184.971,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.2.1",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View"
+      }
+    }
+  }, {
+    "sequence": 78,
+    "sourceScreenId": "39",
+    "destinationScreenId": "40",
+    "startTimeSeconds": 185.923,
+    "endTimeSeconds": 187.074,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.2",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View"
+      }
+    }
+  }, {
+    "sequence": 79,
+    "sourceScreenId": "40",
+    "destinationScreenId": "39",
+    "startTimeSeconds": 187.472,
+    "endTimeSeconds": 188.622,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.2",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View"
+      }
+    }
+  }, {
+    "sequence": 80,
+    "sourceScreenId": "39",
+    "destinationScreenId": "41",
+    "startTimeSeconds": 189.022,
+    "endTimeSeconds": 190.574,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.2",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View"
+      }
+    }
+  }, {
+    "sequence": 81,
+    "sourceScreenId": "41",
+    "destinationScreenId": "42",
+    "startTimeSeconds": 190.948,
+    "endTimeSeconds": 192.268,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.2",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View"
+      }
+    }
+  }, {
+    "sequence": 82,
+    "sourceScreenId": "42",
+    "destinationScreenId": "41",
+    "startTimeSeconds": 192.696,
+    "endTimeSeconds": 194.002,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.1",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View"
+      }
+    }
+  }, {
+    "sequence": 83,
+    "sourceScreenId": "41",
+    "destinationScreenId": "36",
+    "startTimeSeconds": 194.516,
+    "endTimeSeconds": 196.097,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.1.0.0",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View"
+      }
+    }
+  }, {
+    "sequence": 84,
+    "sourceScreenId": "36",
+    "destinationScreenId": "35",
+    "startTimeSeconds": 196.586,
+    "endTimeSeconds": 197.951,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View"
+      }
+    }
+  }, {
+    "sequence": 85,
+    "sourceScreenId": "35",
+    "destinationScreenId": "43",
+    "startTimeSeconds": 198.373,
+    "endTimeSeconds": 199.716,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.1.0.3",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View"
+      }
+    }
+  }, {
+    "sequence": 86,
+    "sourceScreenId": "43",
+    "destinationScreenId": "44",
+    "startTimeSeconds": 200.577,
+    "endTimeSeconds": 201.682,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.1",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View"
+      }
+    }
+  }, {
+    "sequence": 87,
+    "sourceScreenId": "44",
+    "destinationScreenId": "45",
+    "startTimeSeconds": 204.11,
+    "endTimeSeconds": 204.997,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.1.0.0",
+      "targetDetails": {
+        "className": "android.widget.ImageButton",
+        "androidClassName": "android.widget.ImageButton",
+        "contentDescription": "关闭反馈"
+      }
+    }
+  }, {
+    "sequence": 88,
+    "sourceScreenId": "45",
+    "destinationScreenId": "46",
+    "startTimeSeconds": 205.312,
+    "endTimeSeconds": 206.932,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.0.1.0",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "resourceName": "android:id/button2",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "textLabel": "继续编写"
+      }
+    }
+  }, {
+    "sequence": 89,
+    "sourceScreenId": "46",
+    "destinationScreenId": "47",
+    "startTimeSeconds": 207.32,
+    "endTimeSeconds": 207.861,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.1.1.2.2",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "textLabel": "开始"
+      }
+    }
+  }, {
+    "sequence": 90,
+    "sourceScreenId": "47",
+    "destinationScreenId": "48",
+    "startTimeSeconds": 208.258,
+    "endTimeSeconds": 209.553,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.3.1",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "resourceName": "android:id/log_access_dialog_deny_button",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "textLabel": "不允许"
+      }
+    }
+  }, {
+    "sequence": 91,
+    "sourceScreenId": "48",
+    "destinationScreenId": "49",
+    "startTimeSeconds": 211.158,
+    "endTimeSeconds": 218.177,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TYPE_TEXT",
+      "childSequence": "0.0.0.0.0.0.0.1.1.0.2.1.0.0.0",
+      "enterTextString": "kxtyqh",
+      "targetDetails": {
+        "resourceName": "com.google.android.gms:id/text_input_edit_text",
+        "className": "android.widget.EditText",
+        "androidClassName": "android.widget.EditText"
+      }
+    }
+  }, {
+    "sequence": 92,
+    "sourceScreenId": "49",
+    "destinationScreenId": "49",
+    "startTimeSeconds": 218.466,
+    "endTimeSeconds": 225.582,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TYPE_TEXT",
+      "childSequence": "0.0.0.0.0.0.0.1.1.0.2.1.0.0.0",
+      "enterTextString": "jhhzqy",
+      "targetDetails": {
+        "resourceName": "com.google.android.gms:id/text_input_edit_text",
+        "className": "android.widget.EditText",
+        "androidClassName": "android.widget.EditText",
+        "textLabel": "kxtyqh"
+      }
+    }
+  }, {
+    "sequence": 93,
+    "sourceScreenId": "49",
+    "destinationScreenId": "50",
+    "startTimeSeconds": 226.005,
+    "endTimeSeconds": 227.55,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.1.1.0.2.1.1",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "发语音描述问题"
+      }
+    }
+  }, {
+    "sequence": 94,
+    "sourceScreenId": "50",
+    "destinationScreenId": "50",
+    "startTimeSeconds": 227.915,
+    "endTimeSeconds": 235.216,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TYPE_TEXT",
+      "childSequence": "0.0.0.0.0.0.0.1.1.0.2.1.0.0.0",
+      "enterTextString": "hhkthk",
+      "targetDetails": {
+        "resourceName": "com.google.android.gms:id/text_input_edit_text",
+        "className": "android.widget.EditText",
+        "androidClassName": "android.widget.EditText",
+        "textLabel": "jhhzqy"
+      }
+    }
+  }, {
+    "sequence": 95,
+    "sourceScreenId": "50",
+    "destinationScreenId": "51",
+    "startTimeSeconds": 235.576,
+    "endTimeSeconds": 236.154,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.1.1.0.2.1.2",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "提交您输入的反馈"
+      }
+    }
+  }, {
+    "sequence": 96,
+    "sourceScreenId": "51",
+    "destinationScreenId": "45",
+    "startTimeSeconds": 236.467,
+    "endTimeSeconds": 237.558,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.1.0.0",
+      "targetDetails": {
+        "className": "android.widget.ImageButton",
+        "androidClassName": "android.widget.ImageButton",
+        "contentDescription": "关闭反馈"
+      }
+    }
+  }, {
+    "sequence": 97,
+    "sourceScreenId": "45",
+    "destinationScreenId": "35",
+    "startTimeSeconds": 237.885,
+    "endTimeSeconds": 239.236,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.0.1.1",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "resourceName": "android:id/button1",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "textLabel": "舍弃"
+      }
+    }
+  }, {
+    "sequence": 98,
+    "sourceScreenId": "35",
+    "destinationScreenId": "52",
+    "startTimeSeconds": 239.604,
+    "endTimeSeconds": 241.185,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.2.0.1",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View"
+      }
+    }
+  }, {
+    "sequence": 99,
+    "sourceScreenId": "52",
+    "destinationScreenId": "29",
+    "startTimeSeconds": 241.741,
+    "endTimeSeconds": 243.056,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.1.0.0",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View"
+      }
+    }
+  }, {
+    "sequence": 100,
+    "sourceScreenId": "29",
+    "destinationScreenId": "53",
+    "startTimeSeconds": 243.468,
+    "endTimeSeconds": 245.016,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.0.3.0",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Switch",
+        "androidClassName": "android.widget.Switch"
+      }
+    }
+  }, {
+    "sequence": 101,
+    "sourceScreenId": "53",
+    "destinationScreenId": "54",
+    "startTimeSeconds": 245.322,
+    "endTimeSeconds": 246.883,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.0.3.1",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View",
+        "contentDescription": "授权方式\n当前：仅提示\n需授权"
+      }
+    }
+  }, {
+    "sequence": 102,
+    "sourceScreenId": "54",
+    "destinationScreenId": "55",
+    "startTimeSeconds": 247.173,
+    "endTimeSeconds": 248.286,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.2",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "自连 ADB\n复制下方命令，在电脑上执行一次（重启后失效）"
+      }
+    }
+  }, {
+    "sequence": 103,
+    "sourceScreenId": "55",
+    "destinationScreenId": "56",
+    "startTimeSeconds": 248.629,
+    "endTimeSeconds": 250.225,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.0.3.2",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Switch",
+        "androidClassName": "android.widget.Switch"
+      }
+    }
+  }, {
+    "sequence": 104,
+    "sourceScreenId": "56",
+    "destinationScreenId": "56",
+    "startTimeSeconds": 250.587,
+    "endTimeSeconds": 252.173,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.0.3.0",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Switch",
+        "androidClassName": "android.widget.Switch"
+      }
+    }
+  }, {
+    "sequence": 105,
+    "sourceScreenId": "56",
+    "destinationScreenId": "57",
+    "startTimeSeconds": 252.484,
+    "endTimeSeconds": 253.027,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.0.1.0",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Switch",
+        "androidClassName": "android.widget.Switch"
+      }
+    }
+  }, {
+    "startTimeSeconds": 253.027,
+    "endTimeSeconds": 253.027,
+    "roboscriptFinished": {
+      "reason": "END_OF_SCRIPT"
+    }
+  }, {
+    "sequence": 106,
+    "sourceScreenId": "57",
+    "destinationScreenId": "55",
+    "startTimeSeconds": 253.507,
+    "endTimeSeconds": 254.594,
+    "executionResult": "SUCCESS",
+    "isRoboscriptActive": true,
+    "system": {
+      "type": "BACK"
+    }
+  }, {
+    "sequence": 107,
+    "sourceScreenId": "55",
+    "destinationScreenId": "57",
+    "startTimeSeconds": 255.47,
+    "endTimeSeconds": 256.064,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.0.1.0",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Switch",
+        "androidClassName": "android.widget.Switch"
+      }
+    }
+  }, {
+    "startTimeSeconds": 256.064,
+    "endTimeSeconds": 256.064,
+    "roboscriptFinished": {
+      "reason": "END_OF_SCRIPT"
+    }
+  }, {
+    "sequence": 108,
+    "sourceScreenId": "57",
+    "destinationScreenId": "55",
+    "startTimeSeconds": 256.617,
+    "endTimeSeconds": 257.29,
+    "executionResult": "SUCCESS",
+    "isRoboscriptActive": true,
+    "system": {
+      "type": "BACK"
+    }
+  }, {
+    "sequence": 109,
+    "sourceScreenId": "55",
+    "destinationScreenId": "28",
+    "startTimeSeconds": 257.573,
+    "endTimeSeconds": 259.178,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.0",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "Back"
+      }
+    }
+  }, {
+    "sequence": 110,
+    "sourceScreenId": "28",
+    "destinationScreenId": "58",
+    "startTimeSeconds": 259.504,
+    "endTimeSeconds": 261.067,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.3.0.0.0.3",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View",
+        "contentDescription": "插件\n还没装插件 · 进市场看看\n0"
+      }
+    }
+  }, {
+    "sequence": 111,
+    "sourceScreenId": "58",
+    "destinationScreenId": "58",
+    "startTimeSeconds": 261.81,
+    "endTimeSeconds": 264.493,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "SWIPE",
+      "childSequence": "0.0.0.0.0.0.0.0.4.0",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View"
+      }
+    }
+  }, {
+    "sequence": 112,
+    "sourceScreenId": "58",
+    "destinationScreenId": "59",
+    "startTimeSeconds": 264.815,
+    "endTimeSeconds": 265.891,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.4.0.0.0.1",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "去市场看看"
+      }
+    }
+  }, {
+    "sequence": 113,
+    "sourceScreenId": "59",
+    "destinationScreenId": "60",
+    "startTimeSeconds": 266.228,
+    "endTimeSeconds": 267.814,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.4.0.0.2.0.4",
+      "targetDetails": {
+        "className": "android.widget.ImageView",
+        "androidClassName": "android.widget.ImageView",
+        "contentDescription": "Ebony-Vinyl/dsh-our-free-model\n未评估\n在 dsh 里装上这个插件即可，无需登录、注册或填 API Key，就能使用包括 DeepSeek V4.1 Flash、Kimi K3 在内的前沿模型——完全免费，不限量。 All you do is install this plugin in dsh: no login, no sign-up, no API key — the frontier models are just there, DeepSeek V4.1 Flash and Kimi K3 among them. Completely free, with no usage cap.\nEbony-Vinyl"
+      }
+    }
+  }, {
+    "sequence": 114,
+    "sourceScreenId": "60",
+    "destinationScreenId": "61",
+    "startTimeSeconds": 268.172,
+    "endTimeSeconds": 269.747,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.7",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "contentDescription": "打开仓库页"
+      }
+    }
+  }, {
+    "sequence": 115,
+    "sourceScreenId": "61",
+    "destinationScreenId": "62",
+    "startTimeSeconds": 272.451,
+    "endTimeSeconds": 274.633,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.0.0.0.0.1.1.1.2",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View",
+        "contentDescription": "Sign in"
+      }
+    }
+  }, {
+    "sequence": 116,
+    "sourceScreenId": "62",
+    "destinationScreenId": "63",
+    "startTimeSeconds": 275.577,
+    "endTimeSeconds": 276.121,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.0.0.0.0.3.2.2.2",
+      "targetDetails": {
+        "resourceName": "forgot-password",
+        "className": "android.view.View",
+        "androidClassName": "android.view.View",
+        "contentDescription": "Forgot password?"
+      }
+    }
+  }, {
+    "sequence": 117,
+    "sourceScreenId": "63",
+    "destinationScreenId": "64",
+    "startTimeSeconds": 278.187,
+    "endTimeSeconds": 278.739,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "TAP",
+      "childSequence": "0.0.0.0.0.0.0.0.1.0.0.0.4.0.4.0.0",
+      "targetDetails": {
+        "componentType": "BUTTON",
+        "className": "android.widget.Button",
+        "androidClassName": "android.widget.Button",
+        "textLabel": "Manage cookies"
+      }
+    }
+  }, {
+    "sequence": 118,
+    "sourceScreenId": "64",
+    "destinationScreenId": "65",
+    "startTimeSeconds": 279.401,
+    "endTimeSeconds": 283.42,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "SWIPE",
+      "childSequence": "0.0.0.0.0.0.0.0.1.0.0.0.0.5.0.1.1.1",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View"
+      }
+    }
+  }, {
+    "sequence": 119,
+    "sourceScreenId": "65",
+    "destinationScreenId": "66",
+    "startTimeSeconds": 284.061,
+    "endTimeSeconds": 286.687,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "SWIPE",
+      "childSequence": "0.0.0.0.0.0.0.0.1.0.0.0.0.5.0.1.1.1",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View"
+      }
+    }
+  }, {
+    "sequence": 120,
+    "sourceScreenId": "66",
+    "destinationScreenId": "66",
+    "startTimeSeconds": 287.258,
+    "endTimeSeconds": 290.018,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "SWIPE",
+      "childSequence": "0.0.0.0.0.0.0.0.1.0.0.0.0.5.0.1.1.1",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View"
+      }
+    }
+  }, {
+    "sequence": 121,
+    "sourceScreenId": "66",
+    "destinationScreenId": "64",
+    "startTimeSeconds": 290.647,
+    "endTimeSeconds": 294.121,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "SWIPE",
+      "childSequence": "0.0.0.0.0.0.0.0.1.0.0.0.0.5.0.1.1.1",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View"
+      }
+    }
+  }, {
+    "sequence": 122,
+    "sourceScreenId": "64",
+    "destinationScreenId": "64",
+    "startTimeSeconds": 294.685,
+    "endTimeSeconds": 297.321,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "SWIPE",
+      "childSequence": "0.0.0.0.0.0.0.0.1.0.0.0.0.5.0.1.1.1",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View"
+      }
+    }
+  }, {
+    "sequence": 123,
+    "sourceScreenId": "64",
+    "destinationScreenId": "67",
+    "startTimeSeconds": 298.11,
+    "endTimeSeconds": 301.66,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "SWIPE",
+      "childSequence": "0.0.0.0.0.0.0.0.1.0.0.0.0.5.0.1.1.1",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View"
+      }
+    }
+  }, {
+    "sequence": 124,
+    "sourceScreenId": "67",
+    "destinationScreenId": "64",
+    "startTimeSeconds": 302.276,
+    "endTimeSeconds": 305.655,
+    "executionResult": "SUCCESS",
+    "target": {
+      "type": "SWIPE",
+      "childSequence": "0.0.0.0.0.0.0.0.1.0.0.0.0.5.0.1.1.1",
+      "targetDetails": {
+        "className": "android.view.View",
+        "androidClassName": "android.view.View"
+      }
+    }
+  }, {
+    "sequence": 125,
+    "sourceScreenId": "64",
+    "destinationScreenId": "64",
+    "startTimeSeconds": 306.192,
+    "endTimeSeconds": 309.127,
+    "executionResult": "SUCCESS",
+    "system": {
+      "type": "BACK"
+    }
+  }]
+}

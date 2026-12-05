@@ -117,11 +117,28 @@ class MainActivity : FlutterActivity() {
                     )
                     "overlayShow" -> {
                         val show = call.argument<Boolean>("show") ?: true
-                        if (show) service?.showOverlay() else service?.hideOverlay()
+                        // 三道闸：服务没连上 / 没有悬浮窗权限 / 真的加窗失败。
+                        // 每一种都要把原因带回去，UI 才能说人话（0.1.15 是三者皆无提示）。
+                        var reason: String? = when {
+                            service == null -> "service-not-connected"
+                            show && !canDrawOverlays() -> "no-overlay-permission"
+                            else -> null
+                        }
+                        var detail: String? = null
+                        if (reason == null) {
+                            try {
+                                if (show) service?.showOverlay() else service?.hideOverlay()
+                            } catch (error: Throwable) {
+                                reason = "overlay-failed"
+                                detail = error.message ?: error.javaClass.simpleName
+                            }
+                        }
                         result.success(
                             mapOf(
                                 "state" to (service?.overlayState ?: "hidden"),
                                 "connected" to (service != null),
+                                "reason" to reason,
+                                "detail" to detail,
                             ),
                         )
                     }
