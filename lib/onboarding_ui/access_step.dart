@@ -68,6 +68,31 @@ class _AccessStepPageState extends ConsumerState<AccessStepPage>
   /// 每次「去开启」都 +1，回来后按次数判断「又失败了一次」。
   final Map<AccessItem, int> _tries = <AccessItem, int>{};
 
+  /// 去过本应用的系统信息页（「允许受限制的设置」那一趟）。
+  bool _appInfoVisited = false;
+
+  /// 第一次去无障碍时空开关是灰的（被「受限制的设置」挡着）。
+  bool _wasRestricted = false;
+
+  /// 无障碍那一项现在该提示到第几步；不该提示时为 null。
+  int? get _restrictedStepHere => restrictedStep(
+        mayNeed: mayNeedRestrictedSettings(_readings.sdk),
+        tried: (_tries[AccessItem.accessibility] ?? 0) > 0,
+        wasRestricted: _wasRestricted,
+        appInfoVisited: _appInfoVisited,
+      );
+
+  Future<void> _openAppInfo() async {
+    setState(() => _busy = true);
+    final ok = await _driver.openAppInfo();
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      if (ok) _appInfoVisited = true;
+    });
+    if (!ok) _toast('没能打开应用信息，请在系统设置 › 应用里找「鲸盒」');
+  }
+
   @override
   void initState() {
     super.initState();
@@ -181,6 +206,10 @@ class _AccessStepPageState extends ConsumerState<AccessStepPage>
     setState(() {
       _busy = false;
       _tries[item] = (_tries[item] ?? 0) + 1;
+      // 去了无障碍还是没开：多半就是被「受限制的设置」挡着。
+      if (item == AccessItem.accessibility && _stateOf(item) != 'on') {
+        _wasRestricted = true;
+      }
       // 厂商开关没有 API 可读：去过一次就记成「已去设置」，由用户自己确认。
       if (item.vendor) _visited.add(item);
     });
@@ -363,6 +392,66 @@ class _AccessStepPageState extends ConsumerState<AccessStepPage>
                   ],
                 ),
               ),
+              // Android 13+ 侧载：无障碍开关是灰的，得先放行「受限制的设置」。
+              // 三步照 dsh-go `access_walk.dart` 的 RestrictedSettingsGuide。
+              if (item == AccessItem.accessibility && !settled)
+                if (_restrictedStepHere case final step?) ...<Widget>[
+                  const SizedBox(height: 14),
+                  Container(
+                    padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+                    decoration: BoxDecoration(
+                      color: scheme.primary.withValues(alpha: 0.06),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Row(
+                          children: <Widget>[
+                            Icon(Icons.lock_outline, size: 16, color: scheme.primary),
+                            const SizedBox(width: 8),
+                            Text(
+                              '先允许受限制的设置',
+                              style: theme.textTheme.titleSmall?.copyWith(fontSize: 14),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                        for (final (index, text) in <(int, String)>[
+                          (1, '在无障碍里点一下「鲸盒手机操控」，出现「受限制的设置」时点确定'),
+                          (2, '在应用信息里点右上角的三个点，选「允许受限制的设置」'),
+                          (3, '回到无障碍，打开「鲸盒手机操控」'),
+                        ])
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 4),
+                            child: Text(
+                              '${index == step ? '→ ' : ''}$index. $text',
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                height: 1.55,
+                                color: index == step
+                                    ? scheme.primary
+                                    : scheme.onSurface.withValues(alpha: 0.55),
+                                fontWeight: index == step ? FontWeight.w600 : null,
+                              ),
+                            ),
+                          ),
+                        if (step < 3) ...<Widget>[
+                          const SizedBox(height: 6),
+                          Align(
+                            alignment: Alignment.centerLeft,
+                            child: OutlinedButton(
+                              onPressed: _busy ? null : () => unawaited(_openAppInfo()),
+                              style: OutlinedButton.styleFrom(
+                                minimumSize: const Size.fromHeight(40),
+                              ),
+                              child: const Text('去应用信息'),
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ],
             ],
           ),
         const Spacer(flex: 2),

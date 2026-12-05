@@ -203,6 +203,13 @@ AccessState? accessStateOf(
   };
 }
 
+/// Android 13（API 33）起，侧载安装的 App 想开无障碍会先被「受限制的设置」挡住。
+///
+/// 鲸盒没法可靠判断自己是不是侧载（安装来源各家不同），所以只要 SDK ≥ 33
+/// 就**先按可能会挡**处理：真的没挡时提示条不会出现（开关一拨就开了），
+/// 挡了才有用——这个方向的误判没有代价。
+bool mayNeedRestrictedSettings(int? sdk) => (sdk ?? 0) >= 33;
+
 /// 「先允许受限制的设置」走到第几步（1 起点）：1 在无障碍里点一下灰掉的开关，
 /// 2 在应用信息里允许，3 回去打开；没有东西挡在前面时为 null。
 ///
@@ -215,6 +222,7 @@ int? restrictedStep({
   required bool appInfoVisited,
 }) {
   if (!mayNeed || !tried) return null;
+  if (wasRestricted) return appInfoVisited ? 3 : 2;
   return appInfoVisited ? 3 : 2;
 }
 
